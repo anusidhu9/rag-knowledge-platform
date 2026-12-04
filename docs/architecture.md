@@ -143,4 +143,24 @@ answer.warnings
 ### API layer
 `api/main.py` (FastAPI) holds one `Services` object per process (store, embedder, indexer, LLM, cached retrievers) and maps library exceptions to HTTP codes (415/413/422 for uploads; 429/502/503 for LLM problems). See [api.md](api.md).
 
+## User interface (Phase 6)
+
+```
+streamlit run ui/app.py
+   │  st.cache_resource ─► create_services()  (once per process; model warmed up)
+   ▼
+ Sidebar: metrics, LLM status, retrieval method, passages, document filter
+ Tabs:   Chat ─► services.pipeline(mode).ask(question, top_k, doc_ids) ─► render_answer()
+         Documents ─► services.indexer.index_bytes() / store.delete_document()
+         Search ─► services.retriever(mode).retrieve() ─► render_passage()
+```
+
+Both front ends share `rag_platform.service.Services`:
+
+```
+  ui/app.py ──┐
+              ├──► Services(store, embedder, indexer, llm, retrievers) ──► rag_platform library
+ api/main.py ─┘
+```
+
 This document is updated as each phase is implemented.

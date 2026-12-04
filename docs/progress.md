@@ -79,3 +79,20 @@
 **Notes**
 - Deciding 413 vs 415 by searching the error message was fragile; the API now checks the size directly.
 - Not yet verified: real-model answer quality and refusal behaviour (needs an API key). Planned spot check + Phase 7 faithfulness evaluation.
+
+## Phase 6: Streamlit user interface ✅
+
+**Completed:** 2026-12-04
+
+- `ui/app.py`: Chat (status badges, cited sources, highlighted passages, warnings, history), Documents (multi-file upload with progress, document table, delete with confirmation), Search (raw retrieval per method with scores), sidebar settings and LLM status.
+- `ui/components.py`: HTML-safe keyword highlighting and score summaries.
+- `rag_platform/service.py`: shared `Services` moved out of the API; API now reports LLM misconfiguration from it.
+- `.streamlit/config.toml`: theme, 20 MB upload limit, telemetry off, developer toolbar hidden.
+- Tests: AppTest smoke tests of the real script, component unit tests, API misconfiguration test.
+- Screenshots in `docs/images/` from the real app driven in Edge.
+
+**Issues found by the visual check and fixed**
+- Chat input rendered between messages inside the tab; new messages are now drawn into a container placed before the input.
+- Truncated retrieval-method dropdown; short names plus caption and tooltip now.
+- Table numbers rendered as small badges; now plain text.
+- Developer "Deploy" button visible; toolbar set to viewer mode.

@@ -12,7 +12,7 @@
 | F6 | Semantic, keyword (BM25), and hybrid search with a relevance threshold | 4 ✅ |
 | F7 | Generate answers grounded in retrieved chunks, with document/page citations | 5 ✅ |
 | F8 | Say "not enough information" when evidence is insufficient | 5 ✅ |
-| F9 | Streamlit UI: upload, chat, sources and passages, document management | 6 |
+| F9 | Streamlit UI: upload, chat, sources and passages, document management | 6 ✅ |
 | F10 | REST API for ingestion, search, and Q&A | 5 ✅ |
 | F11 | Evaluation: Precision@k, Recall@k, MRR, answer relevance, faithfulness | 7 |
 

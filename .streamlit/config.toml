@@ -1,0 +1,17 @@
+# Streamlit settings (safe to commit; secrets belong in .streamlit/secrets.toml, which is git-ignored)
+[server]
+maxUploadSize = 20          # MB, matches RAG_MAX_UPLOAD_MB
+headless = true
+
+[client]
+toolbarMode = "viewer"    # hide developer options such as "Deploy"
+
+[browser]
+gatherUsageStats = false    # no telemetry
+
+[theme]
+primaryColor = "#4f46e5"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6fb"
+textColor = "#1f2937"
+font = "sans serif"

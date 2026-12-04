@@ -4,7 +4,9 @@ A Retrieval-Augmented Generation (RAG) application that lets you upload document
 
 Built entirely with free and open-source tools and designed to run on an ordinary laptop (8 GB RAM, CPU only).
 
-> **Status:** 🚧 In active development. See [Development progress](#development-progress).
+> **Status:** 🚧 In active development (Phase 6 of 9 complete). See [Development progress](#development-progress).
+
+![Chat interface](docs/images/chat.png)
 
 ---
 
@@ -79,6 +81,7 @@ All logic lives in the `rag_platform` package. The UI and API are thin layers on
 rag-knowledge-platform/
 ├── src/rag_platform/       # Core library
 │   ├── config.py           # Central settings (env vars / .env)
+│   ├── service.py          # Shared components for API and UI
 │   ├── ingestion/          # File validation and text extraction
 │   ├── processing/         # Cleaning and chunking
 │   ├── embeddings/         # Embedding generation and caching
@@ -87,7 +90,7 @@ rag-knowledge-platform/
 │   ├── generation/         # Prompting and pluggable LLM providers
 │   └── evaluation/         # Retrieval and answer-quality metrics
 ├── api/                    # FastAPI application
-├── ui/                     # Streamlit application
+├── ui/                     # Streamlit application (app.py, components.py)
 ├── tests/                  # unit/ and integration/ tests
 ├── docs/                   # Architecture, methodology, API, evaluation
 ├── eval/                   # Sample corpus + labeled queries for evaluation
@@ -154,8 +157,8 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 | 3 | Embedding generation and vector database | ✅ Complete |
 | 4 | Semantic and hybrid retrieval | ✅ Complete |
 | 5 | Complete RAG pipeline (LLM generation) and REST API | ✅ Complete |
-| 6 | Streamlit user interface | ⏳ Next |
-| 7 | Evaluation and performance comparison | ⬜ Planned |
+| 6 | Streamlit user interface | ✅ Complete |
+| 7 | Evaluation and performance comparison | ⏳ Next |
 | 8 | Testing, optimization, and documentation | ⬜ Planned |
 | 9 | Deployment and final presentation | ⬜ Planned |
 
@@ -171,6 +174,14 @@ Detailed log: [docs/progress.md](docs/progress.md).
 - Evaluation results and deployment guide will be added in their phases.
 
 ## Usage examples
+
+### Web interface
+
+```powershell
+streamlit run ui/app.py          # opens http://localhost:8501
+```
+
+Upload PDF/TXT files in **Documents**, ask questions in **Chat**, and compare retrieval methods in **Search**. The first start takes ~20 s while the embedding model loads.
 
 ### Inspect how a document is ingested and chunked
 
@@ -278,7 +289,15 @@ On the sample set (`eval/`: 5 documents, 22 answerable + 6 unanswerable question
 
 ## Screenshots
 
-Coming in Phase 6.
+Screenshots of the app in retrieval-only mode (no LLM configured), using the sample corpus in `eval/`.
+
+| Chat: cited passages and a refused off-topic question | Search: hybrid keeps an exact-name match (similarity 0.15, keyword match 100%) |
+|---|---|
+| ![Chat](docs/images/chat.png) | ![Search](docs/images/search.png) |
+
+**Documents:** upload multiple files, see pages/chunks, delete with confirmation.
+
+![Documents](docs/images/documents.png)
 
 ## Limitations and future scope
 

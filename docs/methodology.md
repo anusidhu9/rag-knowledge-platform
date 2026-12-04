@@ -192,3 +192,21 @@ FastAPI, with Pydantic request/response models, so the OpenAPI docs at `/docs` a
 
 ### Verification status
 Every component around the LLM (HTTP format, retries, rate limits, error mapping, prompt content, citation parsing, refusal detection, API status codes) is tested against a mock HTTP server and scripted fake models. **Live behaviour of a real model, in particular whether it refuses near-topic unanswerable questions, still needs to be verified with an API key** and will be measured systematically in Phase 7 (faithfulness evaluation).
+
+## Phase 6: Streamlit user interface
+
+### Structure
+- `ui/app.py`: the Streamlit script with three tabs (**Chat**, **Documents**, **Search**) and a settings sidebar (retrieval method, passages per question, per-document filter, clear chat).
+- `ui/components.py`: rendering helpers; pure functions (`highlight`, `score_summary`) are unit-tested.
+- `rag_platform/service.py`: the `Services` object (store, embedder, indexer, LLM, cached retrievers) was moved here from the API, so the API and UI share one implementation.
+
+### Decisions
+- **The UI calls the library directly, not the REST API.** One process is simpler to run locally and can be deployed as a single free Streamlit app (Phase 9). The API remains available for other clients.
+- **`st.cache_resource` + warm-up.** Streamlit re-runs the script on every interaction; the heavy `Services` object is cached per process, and the embedding model is loaded during startup (with a message) rather than stalling the first question for ~20 s.
+- **Transparency over polish.** Each answer shows a status badge (answered / not enough evidence / retrieval only), cited sources first, other retrieved passages, warnings, and why each passage matched (similarity and keyword-match share). Query keywords are highlighted in passages.
+- **The Search tab** exposes raw retrieval per method, which makes the Phase 4 behaviour visible: for "Aldus Manutius", hybrid shows similarity 0.15 but keyword match 100%.
+- **Security:** document text is HTML-escaped before being highlighted; LLM output is rendered as Markdown, never raw HTML. Streamlit usage statistics are disabled and the developer toolbar is hidden (`.streamlit/config.toml`). The upload limit matches `RAG_MAX_UPLOAD_MB`.
+
+### Testing
+- `streamlit.testing.v1.AppTest` runs the real script headlessly with fake components: startup metrics, onboarding hint, chat with an LLM (citations shown), retrieval-only mode, refusal, chat history and clearing, and the Search tab.
+- **Visual check:** screenshots were taken by driving the real app in Microsoft Edge (Playwright, in a separate throwaway environment). They revealed problems the automated tests could not: the chat input rendered between messages (inside tabs, `st.chat_input` is placed inline, so messages are now drawn into a container created before it), a truncated dropdown, oddly styled table numbers, and a visible developer "Deploy" button. All were fixed and re-checked.
