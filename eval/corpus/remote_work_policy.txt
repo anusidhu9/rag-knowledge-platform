@@ -1,0 +1,13 @@
+Northwind Analytics Remote Work Policy
+
+This policy is a fictional example document created for testing the RAG Knowledge Platform. It complements the IT Security Handbook and is maintained by HR under policy number HR-112.
+
+Eligibility. Employees who have completed their six-month probation period may work remotely up to three days per week, with their manager's approval. Roles that require on-site equipment, such as laboratory staff, are excluded.
+
+Home office equipment. Each remote employee receives a one-time equipment allowance of 400 euros for a desk, chair, or monitor. Receipts must be submitted through the expense portal within 60 days of purchase. Company laptops remain company property and must be returned within five working days when employment ends.
+
+Network requirements. Home Wi-Fi must use WPA3 or WPA2 encryption with a non-default password. The corporate VPN must be used on every untrusted network, including hotels, cafes, and airports. VPN sessions disconnect automatically after 8 hours of inactivity.
+
+Working hours. Remote employees must be reachable during core hours, 10:00 to 15:00 local time, and must record their working time in the time-tracking system every day.
+
+Travel abroad. Working remotely from another country for more than 20 days per year requires prior approval from HR, because of tax and data-protection rules.

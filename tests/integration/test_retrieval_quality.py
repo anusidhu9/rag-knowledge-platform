@@ -8,7 +8,8 @@ import pytest
 
 from rag_platform.config import Settings
 from rag_platform.embeddings import get_embedder
-from rag_platform.evaluation.dataset import EVAL_DIR, load_queries
+from rag_platform.evaluation.corpus import index_eval_corpus
+from rag_platform.evaluation.dataset import load_queries
 from rag_platform.indexing import DocumentIndexer
 from rag_platform.retrieval import build_retriever
 from rag_platform.vectorstore import ChromaVectorStore
@@ -21,9 +22,7 @@ def corpus_store(tmp_path_factory):
     settings = Settings(_env_file=None)
     embedder = get_embedder(settings)
     store = ChromaVectorStore(tmp_path_factory.mktemp("chroma"), "eval", embedder.model_name)
-    indexer = DocumentIndexer(store, embedder, settings)
-    for path in sorted((EVAL_DIR / "corpus").glob("*.txt")):
-        indexer.index_file(path)
+    index_eval_corpus(DocumentIndexer(store, embedder, settings))
     return store, embedder, settings
 
 

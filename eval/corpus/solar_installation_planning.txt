@@ -1,0 +1,13 @@
+Planning a Residential Solar Installation
+
+Before installing panels, assess the roof. In the northern hemisphere, south-facing roofs produce the most energy, while east- or west-facing roofs typically yield 15 to 20 percent less. A tilt angle between 30 and 40 degrees is close to optimal in central Europe.
+
+Shading has a disproportionate effect. On a traditional string system, shade on a single panel can reduce the output of the whole string. Microinverters or power optimisers, fitted to each panel, limit the loss to the shaded panel only.
+
+Microinverters typically carry warranties of 20 to 25 years, much longer than central string inverters, but they are installed on the roof and are harder to replace if they fail.
+
+System size is usually based on annual electricity consumption. A household using 4,000 kilowatt-hours per year needs roughly a 4 to 5 kilowatt-peak system in central Europe, which requires about 20 to 25 square metres of roof.
+
+Battery storage raises the share of solar electricity used at home from around 30 percent to 60 to 70 percent. A common rule of thumb is about 1 kilowatt-hour of battery capacity per 1,000 kilowatt-hours of annual consumption.
+
+Many regions require a building permit or a grid connection application before installation; the installer usually registers the system with the grid operator.

@@ -1,0 +1,15 @@
+Testing Python Code with pytest
+
+pytest is the most widely used testing framework for Python. Test files are named test_*.py, and any function whose name starts with test_ is collected and run automatically by the pytest command.
+
+Plain assert statements are used for checks. When an assertion fails, pytest rewrites it to show the values on both sides, so no special assertion methods are needed.
+
+Fixtures provide test data and resources. A function decorated with @pytest.fixture is passed to any test that names it as a parameter; the built-in tmp_path fixture, for example, gives each test its own temporary directory.
+
+The @pytest.mark.parametrize decorator runs the same test with several sets of inputs, which keeps tests short while covering many cases.
+
+Markers can label slow tests, for example @pytest.mark.slow, so they can be skipped with "pytest -m 'not slow'" during quick development cycles.
+
+Coverage measures which lines the tests execute. With the pytest-cov plugin, "pytest --cov=mypackage" prints a report; high coverage does not prove correctness, but untested lines are a warning sign.
+
+Run tests inside the project's virtual environment so they use the same dependency versions as the application.

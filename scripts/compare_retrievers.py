@@ -11,7 +11,8 @@ filtering DISABLED, and reports:
   * similarity of the best relevant chunk (answerable) vs. the best chunk
     overall (unanswerable), used to choose ``min_relevance``.
 
-Phase 7 extends this into the full evaluation framework.
+The full evaluation (more metrics, answers, a public benchmark) is in
+scripts/evaluate.py; this script remains for threshold calibration.
 """
 
 import argparse
@@ -20,7 +21,8 @@ import sys
 
 from rag_platform.config import PROJECT_ROOT, get_settings
 from rag_platform.embeddings import get_embedder
-from rag_platform.evaluation.dataset import EVAL_DIR, load_queries
+from rag_platform.evaluation.corpus import index_eval_corpus
+from rag_platform.evaluation.dataset import load_queries
 from rag_platform.indexing import DocumentIndexer
 from rag_platform.retrieval import RETRIEVAL_MODES, build_retriever
 from rag_platform.vectorstore import ChromaVectorStore
@@ -44,9 +46,7 @@ def main() -> int:
     store = ChromaVectorStore(
         PROJECT_ROOT / "data" / "eval" / "chroma", "eval_corpus", settings.embedding_model
     )
-    indexer = DocumentIndexer(store, embedder, settings)
-    for path in sorted((EVAL_DIR / "corpus").glob("*.txt")):
-        indexer.index_file(path)
+    index_eval_corpus(DocumentIndexer(store, embedder, settings))
     queries = load_queries()
     answerable = [q for q in queries if q.answerable]
     print(f"Corpus: {len(store.list_documents())} documents, {store.count()} chunks")

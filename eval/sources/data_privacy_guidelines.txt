@@ -1,0 +1,25 @@
+Northwind Analytics Data Privacy Guidelines
+
+This is a fictional example document created for testing the RAG Knowledge Platform. It is distributed as a three-page PDF so that answers can be checked for correct page citations.
+
+Part 1: Principles. Personal data may be collected only for a specified, explicit purpose, and the amount collected must be limited to what is necessary for that purpose. Data must be accurate and kept up to date.
+
+Every new system that processes personal data requires a privacy impact assessment before it goes live. The Data Protection Officer can be reached on internal extension 4610.
+=== page break ===
+Part 2: Retention periods.
+
+Customer contract records are kept for 7 years after the end of the contract, as required for tax audits.
+
+Application documents of rejected job candidates are deleted 6 months after the position has been filled, unless the candidate agrees to a longer period.
+
+CCTV footage from office entrances is overwritten after 72 hours unless it is needed to investigate an incident.
+
+Retention periods are reviewed once a year by the Data Protection Officer.
+=== page break ===
+Part 3: Breaches and requests.
+
+A suspected personal data breach must be reported to the Data Protection Officer within 24 hours of discovery. Where the law requires it, the company notifies the supervisory authority within 72 hours.
+
+Requests from individuals to access, correct, or delete their personal data must be answered within 30 days. The identity of the requester must be verified before any data is released.
+
+Employees who handle personal data must complete privacy training every 12 months.
