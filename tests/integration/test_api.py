@@ -1,10 +1,11 @@
 """API tests: real FastAPI app and HTTP layer, fake embedder and LLM (fast, offline)."""
 
 import pytest
-from api.main import Services, app, get_services
 from fastapi.testclient import TestClient
 
+from api.main import app, get_services
 from rag_platform.generation import REFUSAL, LLMRateLimitError
+from rag_platform.service import Services
 from rag_platform.vectorstore import ChromaVectorStore
 
 POLICY = (
@@ -136,3 +137,9 @@ def test_ask_retrieval_only_without_llm(client, services):
 def test_openapi_documents_all_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert {"/health", "/documents", "/documents/{doc_id}", "/search", "/ask"} <= set(paths)
+
+
+def test_ask_reports_llm_misconfiguration(client, services):
+    services.llm, services.llm_config_error = None, "RAG_LLM_API_KEY is missing"
+    response = client.post("/ask", json={"question": "anything"})
+    assert response.status_code == 503 and "RAG_LLM_API_KEY" in response.json()["detail"]

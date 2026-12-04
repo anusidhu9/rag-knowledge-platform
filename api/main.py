@@ -26,45 +26,15 @@ from api.schemas import (
     SearchRequest,
     SearchResponse,
 )
-from rag_platform.config import Settings, get_settings
-from rag_platform.embeddings import get_embedder
-from rag_platform.generation import LLMConfigError, LLMError, LLMRateLimitError, build_llm
-from rag_platform.indexing import DocumentIndexer, build_vector_store
+from rag_platform.generation import LLMConfigError, LLMError, LLMRateLimitError
 from rag_platform.ingestion import DocumentParseError, DocumentValidationError
-from rag_platform.rag import RAGPipeline
-from rag_platform.retrieval import build_retriever
-from rag_platform.vectorstore import ChromaVectorStore
-
-
-class Services:
-    """The long-lived components, built once per process."""
-
-    def __init__(self, settings: Settings, store: ChromaVectorStore, embedder, llm):
-        self.settings = settings
-        self.store = store
-        self.embedder = embedder
-        self.indexer = DocumentIndexer(store, embedder, settings)
-        self.llm = llm
-        self.retrievers = {}  # mode -> retriever (keeps BM25 indexes warm)
-
-    def retriever(self, mode: str | None = None):
-        mode = mode or self.settings.retrieval_mode
-        if mode not in self.retrievers:
-            self.retrievers[mode] = build_retriever(mode, self.store, self.embedder, self.settings)
-        return self.retrievers[mode]
-
-    def pipeline(self) -> RAGPipeline:
-        return RAGPipeline(self.retriever(), self.llm, self.settings)
+from rag_platform.service import Services, create_services
 
 
 @lru_cache
 def get_services() -> Services:
-    settings = get_settings()
-    try:
-        llm = build_llm(settings)
-    except LLMConfigError:
-        llm = None  # reported per request by /ask, so /health and search still work
-    return Services(settings, build_vector_store(settings), get_embedder(settings), llm)
+    """One shared Services instance per process (overridable in tests)."""
+    return create_services()
 
 
 ServicesDep = Annotated[Services, Depends(get_services)]
@@ -173,11 +143,8 @@ def ask(request: AskRequest, services: ServicesDep) -> AskResponse:
     support an answer), or "retrieval_only" (no LLM configured: the relevant
     passages are returned instead).
     """
-    if services.llm is None and services.settings.llm_provider != "none":
-        try:
-            build_llm(services.settings)  # re-raise the configuration problem
-        except LLMConfigError as exc:
-            raise HTTPException(503, f"LLM is not configured correctly: {exc}") from exc
+    if services.llm_config_error:
+        raise HTTPException(503, f"LLM is not configured correctly: {services.llm_config_error}")
     try:
         answer = services.pipeline().ask(request.question, request.top_k, request.doc_ids)
     except LLMRateLimitError as exc:
