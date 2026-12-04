@@ -109,4 +109,38 @@ query ─► embed ┤                                                       ├
 
 `RetrievalResult` carries the evidence for each hit (`score`, `semantic_score`, `keyword_score`, `keyword_coverage`), which the UI will show to users.
 
+## RAG pipeline (Phase 5)
+
+```
+question ─► retriever ─► relevant passages? ── no ──► "insufficient evidence" (no LLM call)
+                               │ yes
+                               ▼
+                 select_context (≤ 6,000 chars) ─► numbered excerpts [1] [2] ...
+                               │
+          LLM configured? ── no ──► passages with citations ("retrieval_only")
+                               │ yes
+                               ▼
+            system prompt (rules) + excerpts + question ─► LLMProvider.chat()
+                               │
+                               ▼
+      refusal? ─► insufficient_evidence      else ─► parse [n] citations ─► RAGAnswer
+                                                      (+ warnings if invalid/missing)
+```
+
+```python
+from rag_platform.rag import build_pipeline
+
+answer = build_pipeline().ask("What does policy SEC-204 require?")
+answer.status  # "answered" | "insufficient_evidence" | "retrieval_only"
+answer.answer  # text with [n] citations
+answer.cited_sources  # [Source(number, result)] -> .label == "file.pdf, page 3"
+answer.warnings
+```
+
+### LLM providers
+`LLMProvider` is a protocol with one method, `chat(messages, temperature, max_tokens) -> str`. `OpenAICompatibleLLM` implements it for Groq, Gemini, OpenRouter, Ollama, and custom endpoints; tests use scripted fakes and `httpx.MockTransport`.
+
+### API layer
+`api/main.py` (FastAPI) holds one `Services` object per process (store, embedder, indexer, LLM, cached retrievers) and maps library exceptions to HTTP codes (415/413/422 for uploads; 429/502/503 for LLM problems). See [api.md](api.md).
+
 This document is updated as each phase is implemented.

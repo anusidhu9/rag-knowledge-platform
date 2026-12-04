@@ -124,6 +124,25 @@ pytest -m "not integration"  # fast unit tests only (~5 s)
 
 ## Configuration
 
+### Choosing an LLM (optional)
+
+The app works **without any LLM**: questions return the most relevant passages with citations. To get written answers, pick a provider and put its settings in `.env` (git-ignored):
+
+```ini
+RAG_LLM_PROVIDER=groq            # groq | gemini | openrouter | ollama | custom
+RAG_LLM_API_KEY=your-key-here    # not needed for ollama
+RAG_LLM_MODEL=model-id           # see: python scripts/check_llm.py --list-models
+```
+
+```powershell
+python scripts/check_llm.py --list-models   # models your key can use
+python scripts/check_llm.py                 # send a test request
+```
+
+Free tiers are rate-limited and change often (details and Dec 2026 figures in [methodology](docs/methodology.md#phase-5-rag-pipeline-and-api)). All providers use the same OpenAI-compatible protocol, so switching is a configuration change.
+
+### Other settings
+
 All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) and can be overridden with environment variables prefixed `RAG_` (for example `RAG_CHUNK_SIZE=600`) or in a local `.env` file. API keys are read only from the environment and are **never** committed.
 
 ## Development progress
@@ -134,8 +153,8 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 | 2 | Document ingestion and preprocessing | ✅ Complete |
 | 3 | Embedding generation and vector database | ✅ Complete |
 | 4 | Semantic and hybrid retrieval | ✅ Complete |
-| 5 | Complete RAG pipeline (LLM generation) | ⏳ Next |
-| 6 | Streamlit user interface | ⬜ Planned |
+| 5 | Complete RAG pipeline (LLM generation) and REST API | ✅ Complete |
+| 6 | Streamlit user interface | ⏳ Next |
 | 7 | Evaluation and performance comparison | ⬜ Planned |
 | 8 | Testing, optimization, and documentation | ⬜ Planned |
 | 9 | Deployment and final presentation | ⬜ Planned |
@@ -147,8 +166,9 @@ Detailed log: [docs/progress.md](docs/progress.md).
 - [Architecture](docs/architecture.md)
 - [Technical methodology](docs/methodology.md)
 - [Requirements](docs/requirements.md)
+- [API reference](docs/api.md)
 - [Development progress](docs/progress.md)
-- API reference, evaluation results, and deployment guide will be added in their phases.
+- Evaluation results and deployment guide will be added in their phases.
 
 ## Usage examples
 
@@ -203,6 +223,33 @@ python scripts/compare_retrievers.py --show-misses
 ```
 The first run downloads the embedding model (~90 MB) to the Hugging Face cache; after that everything works offline.
 
+### Ask questions
+
+```powershell
+python scripts/ask.py "What should I do if VPN error 809 appears?"
+python scripts/ask.py          # interactive mode
+```
+
+Illustrative output format with an LLM configured (wording depends on the model):
+
+```
+== Answer ==
+The home router is usually blocking IPsec traffic; switch the VPN profile to "SSL fallback" and reconnect [1].
+
+Sources:
+  [1] it_security_handbook.txt, page 1
+```
+
+Questions the documents can't answer get *"I don't have enough information in the provided documents to answer this question."* instead of a guess.
+
+### REST API
+
+```powershell
+uvicorn api.main:app --reload        # then open http://127.0.0.1:8000/docs
+```
+
+Endpoints: `GET /health`, `GET|POST /documents`, `DELETE /documents/{id}`, `POST /search`, `POST /ask`. See [docs/api.md](docs/api.md).
+
 ### From Python
 
 ```python
@@ -218,6 +265,11 @@ from rag_platform.indexing import build_indexer
 indexer = build_indexer()
 indexer.index_file("report.pdf")
 hits = indexer.store.query(indexer.embedder.embed_query("What is RAG?"), top_k=3)
+
+from rag_platform.rag import build_pipeline
+
+answer = build_pipeline().ask("What is RAG?")
+print(answer.status, answer.answer, [s.label for s in answer.cited_sources])
 ```
 
 ## Evaluation results (preliminary)
@@ -237,6 +289,8 @@ Current limitations:
 - **CPU only:** embedding large document sets will take minutes rather than seconds.
 - **Keyword search has no stemming:** "install" does not match "installation" (semantic search partly compensates).
 - **Relevance thresholds** are calibrated on a small sample set; near-topic questions can pass retrieval filtering.
+- **Free LLM tiers are rate-limited** (requests per minute/day); the app reports this clearly but cannot work around it.
+- **Single-turn questions:** each question is answered independently (no follow-up context yet).
 - **Slow first start:** importing the ML libraries takes ~15-20 s on Windows; the model is then kept in memory.
 - **Changing the embedding model** requires clearing and re-building the index (the app detects this and refuses to mix models).
 

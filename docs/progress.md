@@ -63,3 +63,19 @@
 - Similarity-only filtering discarded exact-name matches ("Aldus Manutius", similarity 0.145). Added keyword coverage as a second relevance signal.
 - Near-topic unanswerable questions (similarity up to 0.485) pass any reasonable threshold. This is documented as a requirement for the Phase 5 prompt.
 - The sample set is too small to rank retrievers (all near ceiling); a harder benchmark is planned for Phase 7.
+
+## Phase 5: Complete RAG pipeline and REST API ✅
+
+**Completed:** 2026-12-04
+
+- Researched current free LLM tiers (Groq, Gemini, OpenRouter, Ollama); chose a provider-agnostic design.
+- `generation/llm.py`: one OpenAI-compatible HTTP client for all providers; retries with `Retry-After`, fail-fast on long waits, clear configuration errors; `list_models()`.
+- `generation/prompts.py`: grounded system prompt (excerpts only, `[n]` citations, fixed refusal sentence, injection guard), context budget.
+- `rag.py`: `RAGPipeline` with no-LLM-call refusal, refusal detection, citation parsing and validation, warnings, retrieval-only mode.
+- `api/`: FastAPI app with `/health`, `/documents` (list/upload/delete), `/search`, `/ask`; `docs/api.md`.
+- `scripts/check_llm.py`, `scripts/ask.py`; LLM settings and `.env.example` guidance.
+- Tests: 177 passing (mock-HTTP LLM tests, scripted-LLM pipeline tests, API tests via FastAPI TestClient). Real server verified with curl.
+
+**Notes**
+- Deciding 413 vs 415 by searching the error message was fragile; the API now checks the size directly.
+- Not yet verified: real-model answer quality and refusal behaviour (needs an API key). Planned spot check + Phase 7 faithfulness evaluation.
