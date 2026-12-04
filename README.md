@@ -129,8 +129,8 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 | Phase | Description | Status |
 |---|---|---|
 | 1 | Project initialization and GitHub setup | ✅ Complete |
-| 2 | Document ingestion and preprocessing | ⏳ Next |
-| 3 | Embedding generation and vector database | ⬜ Planned |
+| 2 | Document ingestion and preprocessing | ✅ Complete |
+| 3 | Embedding generation and vector database | ⏳ Next |
 | 4 | Semantic and hybrid retrieval | ⬜ Planned |
 | 5 | Complete RAG pipeline (LLM generation) | ⬜ Planned |
 | 6 | Streamlit user interface | ⬜ Planned |
@@ -148,13 +148,48 @@ Detailed log: [docs/progress.md](docs/progress.md).
 - [Development progress](docs/progress.md)
 - API reference, evaluation results, and deployment guide will be added in their phases.
 
-## Screenshots, evaluation results, usage examples
+## Usage examples
+
+### Inspect how a document is ingested and chunked
+
+```powershell
+python scripts/inspect_document.py path\to\report.pdf --chunks 3
+python scripts/inspect_document.py notes.txt --chunk-size 500 --chunk-overlap 80
+```
+
+```
+File:        sample_rag.pdf (pdf)
+Document ID: 6e2e83eee631d5c7
+Pages:       2  |  characters: 887
+Chunks:      3  (size 400, overlap 80)
+
+--- 6e2e83eee631d5c7-p1-c0 (page 1, 334 chars) ---
+Retrieval-Augmented Generation (RAG) improves the factual accuracy of language
+models by grounding their answers in external documents. ...
+```
+
+### From Python
+
+```python
+from rag_platform.ingestion import load_file
+from rag_platform.processing import chunk_document
+
+doc = load_file("report.pdf")
+for chunk in chunk_document(doc)[:3]:
+    print(chunk.filename, chunk.page_number, chunk.text[:80])
+```
+
+## Screenshots and evaluation results
 
 Coming in Phases 6–7.
 
 ## Limitations and future scope
 
-To be documented as the system matures. Known constraint so far: everything runs on CPU, so embedding large document sets takes minutes rather than seconds.
+Current limitations:
+- **No OCR:** scanned PDFs (images of text) are rejected with a clear message.
+- **Complex layouts:** multi-column pages, tables, and headers/footers are extracted in reading order but not structurally parsed.
+- **Chunks don't cross pages:** a paragraph split by a page break becomes two chunks.
+- **CPU only:** embedding large document sets will take minutes rather than seconds.
 
 ## License
 

@@ -35,6 +35,7 @@ question ─► retrieval ─────────────────►
 | Module | Responsibility | Phase |
 |---|---|---|
 | `config` | Typed settings from env / `.env` | 1 |
+| `models` | Shared dataclasses: `Document`, `Page`, `Chunk` | 2 |
 | `ingestion` | File type/size validation, PDF/TXT text extraction | 2 |
 | `processing` | Text cleaning, chunking, metadata | 2 |
 | `embeddings` | Sentence Transformers wrapper, caching by content hash | 3 |
@@ -42,5 +43,28 @@ question ─► retrieval ─────────────────►
 | `retrieval` | Semantic, BM25, hybrid, filtering | 4 |
 | `generation` | Prompt construction, LLM provider interface | 5 |
 | `evaluation` | Retrieval and answer-quality metrics | 7 |
+
+## Data models
+
+```
+Document(doc_id, filename, file_type, content_hash, pages: [Page(number, text)], metadata)
+   │  chunk_document()
+   ▼
+Chunk(chunk_id, doc_id, text, page_number, chunk_index, filename)
+```
+
+`Chunk.metadata()` returns a flat dict (`doc_id`, `filename`, `page_number`, `chunk_index`), the format ChromaDB stores alongside each vector.
+
+## Ingestion API (Phase 2)
+
+```python
+from rag_platform.ingestion import load_document, load_file
+from rag_platform.processing import chunk_document
+
+doc = load_file("report.pdf")  # or load_document(filename, raw_bytes) for uploads
+chunks = chunk_document(doc)  # list[Chunk], ready to embed
+```
+
+Errors are raised as `DocumentValidationError` (rejected upload) or `DocumentParseError` (file could not be read), both subclasses of `ValueError` with user-friendly messages.
 
 This document is updated as each phase is implemented.

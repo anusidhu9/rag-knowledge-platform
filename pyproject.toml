@@ -15,9 +15,9 @@ license = "MIT"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src"]
 pythonpath = ["src", "."]
-addopts = "-ra"
+addopts = "-ra --doctest-modules"
 markers = [
     "integration: slower tests that load models or touch the vector store",
 ]
