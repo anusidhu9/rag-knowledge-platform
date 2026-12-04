@@ -58,7 +58,7 @@ class FakeEmbedder:
 
     model_name = "fake-embedder"
 
-    def __init__(self, dimension: int = 64):
+    def __init__(self, dimension: int = 512):  # wide enough to make hash collisions rare
         self._dimension = dimension
         self.calls = 0
 

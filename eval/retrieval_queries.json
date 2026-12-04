@@ -1,0 +1,38 @@
+{
+  "description": "Labeled retrieval queries for eval/corpus. A retrieved chunk is relevant if it comes from `doc` and contains `evidence` (case-insensitive). Query types: paraphrase (wording differs from the text), keyword (exact codes/names), unanswerable (no supporting text exists).",
+  "queries": [
+    {"id": "q01", "type": "paraphrase", "question": "How long must my password be and how often do I need to change it?", "relevant": [{"doc": "it_security_handbook.txt", "evidence": "at least 14 characters"}]},
+    {"id": "q02", "type": "keyword", "question": "VPN error 809", "relevant": [{"doc": "it_security_handbook.txt", "evidence": "VPN error 809"}]},
+    {"id": "q03", "type": "paraphrase", "question": "What should I do if my work computer gets stolen?", "relevant": [{"doc": "it_security_handbook.txt", "evidence": "extension 4477"}]},
+    {"id": "q04", "type": "keyword", "question": "What does policy SEC-204 require?", "relevant": [{"doc": "it_security_handbook.txt", "evidence": "SEC-204"}]},
+    {"id": "q05", "type": "paraphrase", "question": "Can I keep customer credit card information on my own phone?", "relevant": [{"doc": "it_security_handbook.txt", "evidence": "Restricted data"}]},
+
+    {"id": "q06", "type": "paraphrase", "question": "My coffee tastes sour and the shot finishes too quickly. What should I change?", "relevant": [{"doc": "espresso_guide.txt", "evidence": "grind finer"}]},
+    {"id": "q07", "type": "paraphrase", "question": "How hot should the water be when brewing?", "relevant": [{"doc": "espresso_guide.txt", "evidence": "90 and 96 degrees"}]},
+    {"id": "q08", "type": "keyword", "question": "18 grams dose 1:2 brew ratio", "relevant": [{"doc": "espresso_guide.txt", "evidence": "1:2"}]},
+    {"id": "q09", "type": "paraphrase", "question": "Why does milk lose its sweetness when frothed too much?", "relevant": [{"doc": "espresso_guide.txt", "evidence": "proteins break down"}]},
+
+    {"id": "q10", "type": "paraphrase", "question": "Is it safe to use a pressure washer on my solar panels?", "relevant": [{"doc": "solar_panel_maintenance.txt", "evidence": "pressure washers"}]},
+    {"id": "q11", "type": "keyword", "question": "inverter fault code F-27", "relevant": [{"doc": "solar_panel_maintenance.txt", "evidence": "F-27"}]},
+    {"id": "q12", "type": "paraphrase", "question": "How many years does the box that converts panel electricity usually last?", "relevant": [{"doc": "solar_panel_maintenance.txt", "evidence": "10 to 15 years"}]},
+    {"id": "q13", "type": "keyword", "question": "IEC 61215 hail test", "relevant": [{"doc": "solar_panel_maintenance.txt", "evidence": "IEC 61215"}]},
+    {"id": "q14", "type": "paraphrase", "question": "How much efficiency do panels lose every year as they age?", "relevant": [{"doc": "solar_panel_maintenance.txt", "evidence": "0.5 percent"}]},
+
+    {"id": "q15", "type": "paraphrase", "question": "Who invented movable type printing in Europe and when?", "relevant": [{"doc": "printing_press_history.txt", "evidence": "Gutenberg, a goldsmith"}]},
+    {"id": "q16", "type": "keyword", "question": "incunabula", "relevant": [{"doc": "printing_press_history.txt", "evidence": "incunabula"}]},
+    {"id": "q17", "type": "keyword", "question": "Aldus Manutius", "relevant": [{"doc": "printing_press_history.txt", "evidence": "Aldus Manutius"}]},
+    {"id": "q18", "type": "paraphrase", "question": "What is the oldest surviving book made with metal type?", "relevant": [{"doc": "printing_press_history.txt", "evidence": "Jikji"}]},
+
+    {"id": "q19", "type": "paraphrase", "question": "Why should each project have its own isolated environment?", "relevant": [{"doc": "python_packaging_basics.txt", "evidence": "version conflicts"}]},
+    {"id": "q20", "type": "keyword", "question": "PEP 621 pyproject.toml", "relevant": [{"doc": "python_packaging_basics.txt", "evidence": "PEP 621"}]},
+    {"id": "q21", "type": "paraphrase", "question": "Which archive format installs faster because it is already built?", "relevant": [{"doc": "python_packaging_basics.txt", "evidence": "wheel is a pre-built"}]},
+    {"id": "q22", "type": "keyword", "question": "pip install -e editable", "relevant": [{"doc": "python_packaging_basics.txt", "evidence": "editable install"}]},
+
+    {"id": "u01", "type": "unanswerable", "question": "What is the company's parental leave policy?", "relevant": []},
+    {"id": "u02", "type": "unanswerable", "question": "How do I make cold brew coffee?", "relevant": []},
+    {"id": "u03", "type": "unanswerable", "question": "What is the capital of Australia?", "relevant": []},
+    {"id": "u04", "type": "unanswerable", "question": "How much do solar panels cost to install?", "relevant": []},
+    {"id": "u05", "type": "unanswerable", "question": "Who won the 2018 football World Cup?", "relevant": []},
+    {"id": "u06", "type": "unanswerable", "question": "How do I train a neural network with gradient descent?", "relevant": []}
+  ]
+}

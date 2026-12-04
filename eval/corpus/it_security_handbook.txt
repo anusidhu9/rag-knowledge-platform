@@ -1,0 +1,11 @@
+Northwind Analytics IT Security Handbook
+
+This handbook is a fictional example document created for testing the RAG Knowledge Platform. Every employee must read it during onboarding and confirm that they understand the rules below.
+
+Passwords and multi-factor authentication. Under policy SEC-204, passwords must contain at least 14 characters and must be changed every 180 days. Multi-factor authentication is mandatory for email, the VPN, and the HR portal. Approved second factors are the Authenticator app and hardware security keys; SMS codes are no longer accepted after March 2025.
+
+Remote access. Staff working from home connect through the corporate VPN client, GlobalBridge. If the client shows VPN error 809, the home router is usually blocking IPsec traffic; switch the connection profile to "SSL fallback" and reconnect. Error 812 means the account is not in the remote-access group and must be raised with the service desk.
+
+Reporting incidents. Suspected phishing emails must be reported with the "Report Phish" button within 30 minutes of receipt. Lost or stolen laptops must be reported to the security operations centre on extension 4477 immediately, even outside office hours, so the device can be wiped remotely.
+
+Data classification. Information is classified as Public, Internal, Confidential, or Restricted. Restricted data, such as customer payment details, may never be stored on personal devices or sent to external email addresses. Confidential files shared outside the company must be encrypted and expire after 14 days.

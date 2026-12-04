@@ -1,0 +1,13 @@
+Residential Solar Panel Maintenance
+
+A typical residential solar installation needs little maintenance, but simple checks keep output high for the system's 25-year life. Most panels lose about 0.5 percent of their output each year through normal degradation.
+
+Cleaning. Dust, pollen, and bird droppings can reduce output by 5 to 15 percent in dry regions. Clean panels with a soft brush and plain water early in the morning, when the glass is cool. Never use pressure washers or abrasive detergents, because they can damage the anti-reflective coating and void the warranty.
+
+Monitoring. Compare daily production in the inverter app against the same period last year. A sudden drop of more than 20 percent on a sunny day usually points to a fault rather than dirt: check for tripped breakers, shading from new tree growth, or an inverter error code.
+
+Inverters. String inverters usually last 10 to 15 years, much less than the panels themselves, so budget for at least one replacement. An inverter showing fault code F-27 has detected an insulation resistance problem, often caused by water in a junction box; the system must be inspected by a qualified electrician before restarting.
+
+Snow and hail. Snow usually slides off tilted panels on its own. Do not climb onto the roof or scrape panels with metal tools. Panels certified to IEC 61215 have been tested against hailstones of 25 millimetres travelling at 23 metres per second.
+
+Professional inspection every four to five years should include checking mounting bolts, wiring insulation, and earthing connections.

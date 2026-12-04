@@ -45,3 +45,21 @@
 - The model contacted huggingface.co on every load (slower, rate-limit warning, fails offline). It now loads from the local cache first.
 - Measured a ~16 s library import time on Windows; mitigated by lazy, once-per-process loading (documented).
 - Filtered a ChromaDB-internal `DeprecationWarning` on Python 3.14 (third-party code).
+
+## Phase 4: Semantic and hybrid retrieval ✅
+
+**Completed:** 2026-12-04
+
+- `retrieval/keyword.py`: BM25 (Lucene IDF) and TF-IDF baseline on scikit-learn sparse matrices; IDF-weighted keyword coverage; in-memory index that refreshes when documents change.
+- `retrieval/semantic.py`, `retrieval/hybrid.py`: semantic retriever; hybrid retriever using Reciprocal Rank Fusion with a two-signal relevance filter (similarity OR keyword coverage).
+- `retrieval/__init__.py`: `build_retriever(mode)` factory; retrieval settings in `config.py`.
+- `eval/`: original 5-document sample corpus and 28 labeled queries (paraphrase / keyword / unanswerable); `evaluation/dataset.py` loader with evidence-phrase relevance.
+- `scripts/compare_retrievers.py`: retriever comparison and threshold calibration; `search --mode` in `index_documents.py`.
+- Removed the `rank-bm25` dependency.
+- Tests: 130 passing (incl. regression tests for BM25 IDF, keyword rescue, and calibrated behaviour on the sample corpus).
+
+**Findings and fixes**
+- `rank_bm25` Okapi IDF scored a matching chunk 0 (and negative in tiny corpora). Replaced with our own BM25 using an always-positive IDF.
+- Similarity-only filtering discarded exact-name matches ("Aldus Manutius", similarity 0.145). Added keyword coverage as a second relevance signal.
+- Near-topic unanswerable questions (similarity up to 0.485) pass any reasonable threshold. This is documented as a requirement for the Phase 5 prompt.
+- The sample set is too small to rank retrievers (all near ceiling); a harder benchmark is planned for Phase 7.

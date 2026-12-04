@@ -1,0 +1,13 @@
+A Practical Guide to Home Espresso
+
+Espresso is made by forcing hot water through finely ground, compacted coffee at high pressure. A standard double shot uses 18 grams of ground coffee and produces about 36 grams of liquid espresso, a brew ratio of 1:2, in 25 to 30 seconds.
+
+Grind size is the main lever for adjusting taste. If the shot runs too fast and tastes sour and thin, the coffee is under-extracted: grind finer. If it runs too slowly and tastes bitter and harsh, it is over-extracted: grind coarser. Change only one variable at a time.
+
+Water temperature should be between 90 and 96 degrees Celsius. Lighter roasts generally need hotter water to extract fully, while dark roasts taste better at the lower end of that range. Most machines brew at about 9 bar of pressure.
+
+Tamping compresses the coffee bed so water cannot find channels of low resistance. Apply firm, level pressure; the exact force matters less than consistency. Uneven tamping causes channeling, which produces a shot that is sour and bitter at the same time.
+
+Milk for a cappuccino should be steamed to 55 to 65 degrees Celsius. Above about 70 degrees the milk proteins break down and the sweetness disappears. Purge the steam wand before and after steaming, and wipe it immediately so milk does not bake onto the tip.
+
+Descale the machine every two to three months if you have hard water. Scale build-up insulates the boiler, lowers brewing temperature, and can eventually block the group head.

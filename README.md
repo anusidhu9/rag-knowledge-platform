@@ -66,7 +66,7 @@ All logic lives in the `rag_platform` package. The UI and API are thin layers on
 | PDF parsing | PyMuPDF | Fast, accurate, per-page text extraction |
 | Embeddings | Sentence Transformers, `all-MiniLM-L6-v2` | Small (~90 MB), runs well on CPU |
 | Vector DB | ChromaDB | Embedded, persistent, no server needed |
-| Keyword search / metrics | scikit-learn, rank-bm25 | Lightweight baseline retrieval and evaluation |
+| Keyword search / metrics | scikit-learn | BM25 and TF-IDF built on sparse matrices; evaluation |
 | API | FastAPI | Typed, automatic OpenAPI docs |
 | UI | Streamlit | Interactive Python UI with no frontend code |
 | Config | pydantic-settings + `.env` | Typed settings; secrets stay out of code |
@@ -90,6 +90,7 @@ rag-knowledge-platform/
 ├── ui/                     # Streamlit application
 ├── tests/                  # unit/ and integration/ tests
 ├── docs/                   # Architecture, methodology, API, evaluation
+├── eval/                   # Sample corpus + labeled queries for evaluation
 ├── scripts/                # Helper scripts
 ├── data/                   # Uploads and vector DB (git-ignored)
 ├── requirements.txt
@@ -132,8 +133,8 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 | 1 | Project initialization and GitHub setup | ✅ Complete |
 | 2 | Document ingestion and preprocessing | ✅ Complete |
 | 3 | Embedding generation and vector database | ✅ Complete |
-| 4 | Semantic and hybrid retrieval | ⏳ Next |
-| 5 | Complete RAG pipeline (LLM generation) | ⬜ Planned |
+| 4 | Semantic and hybrid retrieval | ✅ Complete |
+| 5 | Complete RAG pipeline (LLM generation) | ⏳ Next |
 | 6 | Streamlit user interface | ⬜ Planned |
 | 7 | Evaluation and performance comparison | ⬜ Planned |
 | 8 | Testing, optimization, and documentation | ⬜ Planned |
@@ -185,6 +186,21 @@ python scripts/index_documents.py delete <DOC_ID>
 ```
 
 Re-running `add` on the same folder skips unchanged files without loading the model.
+
+### Search with different retrieval strategies
+
+```powershell
+python scripts/index_documents.py search "Aldus Manutius" --mode semantic
+#  No relevant results (similarity only 0.145: filtered out)
+python scripts/index_documents.py search "Aldus Manutius" --mode hybrid
+#  #1  printing_press_history.txt, page 1  |  hybrid score 0.033, similarity 0.145, keyword coverage 1.00
+```
+
+Hybrid retrieval keeps exact-term matches that semantic search alone would discard. Compare all strategies and see the threshold calibration on the sample set:
+
+```powershell
+python scripts/compare_retrievers.py --show-misses
+```
 The first run downloads the embedding model (~90 MB) to the Hugging Face cache; after that everything works offline.
 
 ### From Python
@@ -204,9 +220,13 @@ indexer.index_file("report.pdf")
 hits = indexer.store.query(indexer.embedder.embed_query("What is RAG?"), top_k=3)
 ```
 
-## Screenshots and evaluation results
+## Evaluation results (preliminary)
 
-Coming in Phases 6–7.
+On the sample set (`eval/`: 5 documents, 22 answerable + 6 unanswerable questions), the hybrid relevance filter keeps a relevant passage for **22/22** answerable questions and returns nothing for **4/6** unanswerable ones. The remaining two are near-topic questions that need the LLM's judgment (Phase 5). The sample is too small to rank retrieval methods against each other; details and caveats in [docs/methodology.md](docs/methodology.md#phase-4-semantic-and-hybrid-retrieval). Full evaluation comes in Phase 7.
+
+## Screenshots
+
+Coming in Phase 6.
 
 ## Limitations and future scope
 
@@ -215,6 +235,8 @@ Current limitations:
 - **Complex layouts:** multi-column pages, tables, and headers/footers are extracted in reading order but not structurally parsed.
 - **Chunks don't cross pages:** a paragraph split by a page break becomes two chunks.
 - **CPU only:** embedding large document sets will take minutes rather than seconds.
+- **Keyword search has no stemming:** "install" does not match "installation" (semantic search partly compensates).
+- **Relevance thresholds** are calibrated on a small sample set; near-topic questions can pass retrieval filtering.
 - **Slow first start:** importing the ML libraries takes ~15-20 s on Windows; the model is then kept in memory.
 - **Changing the embedding model** requires clearing and re-building the index (the app detects this and refuses to mix models).
 

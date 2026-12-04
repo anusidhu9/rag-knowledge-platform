@@ -3,7 +3,7 @@
 Usage:
     python scripts/index_documents.py add  FILE_OR_FOLDER [...] [--force]
     python scripts/index_documents.py list
-    python scripts/index_documents.py search "your question" [--top-k 3]
+    python scripts/index_documents.py search "your question" [--top-k 3] [--mode hybrid]
     python scripts/index_documents.py delete DOC_ID
     python scripts/index_documents.py clear
 
@@ -73,17 +73,22 @@ def cmd_list(args) -> int:
 
 
 def cmd_search(args) -> int:
-    """Quick semantic search to check the index. Full retrieval arrives in Phase 4."""
-    from rag_platform.embeddings import get_embedder
-    from rag_platform.indexing import build_vector_store
+    """Search the index with any retrieval mode and show why each result matched."""
+    from rag_platform.retrieval import build_retriever
 
-    store = build_vector_store()
-    hits = store.query(get_embedder().embed_query(args.query), top_k=args.top_k)
-    if not hits:
-        print("No results (is the index empty?).")
-    for rank, hit in enumerate(hits, 1):
-        c = hit.chunk
-        print(f"\n#{rank}  score {hit.score:.3f}  |  {c.filename}, page {c.page_number}")
+    retriever = build_retriever(args.mode)
+    results = retriever.retrieve(args.query, top_k=args.top_k)
+    if not results:
+        print("No relevant results (index empty, or nothing passed the relevance filter).")
+    for rank, r in enumerate(results, 1):
+        c = r.chunk
+        signals = [f"{r.retriever} score {r.score:.3f}"]
+        if r.semantic_score is not None and r.retriever != "semantic":
+            signals.append(f"similarity {r.semantic_score:.3f}")
+        if r.keyword_coverage is not None:
+            signals.append(f"keyword coverage {r.keyword_coverage:.2f}")
+        print()
+        print(f"#{rank}  {c.filename}, page {c.page_number}  |  {', '.join(signals)}")
         text = " ".join(c.text.split())
         print(f"    {text[:300]}{'...' if len(text) > 300 else ''}")
     return 0
@@ -119,9 +124,12 @@ def main() -> int:
 
     sub.add_parser("list", help="list indexed documents").set_defaults(func=cmd_list)
 
-    p = sub.add_parser("search", help="semantic search over indexed chunks")
+    p = sub.add_parser("search", help="search indexed chunks")
     p.add_argument("query")
     p.add_argument("--top-k", type=int, default=3)
+    p.add_argument(
+        "--mode", choices=("hybrid", "semantic", "bm25", "tfidf"), help="default: settings"
+    )
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("delete", help="remove one document")

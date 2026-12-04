@@ -69,6 +69,7 @@ class ChromaVectorStore:
         )
         self._collection_name = collection_name
         self.embedding_model = embedding_model
+        self._revision = 0  # bumped on every write; lets caches detect changes
         self._collection = self._open_collection()
 
     def _open_collection(self):
@@ -115,20 +116,41 @@ class ChromaVectorStore:
                 documents=[c.text for c in part],
                 metadatas=[{**document_metadata, **c.metadata()} for c in part],
             )
+        self._revision += 1
 
     def delete_document(self, doc_id: str) -> int:
         """Remove all chunks of a document. Returns how many were deleted."""
         ids = self._collection.get(where={"doc_id": doc_id}, include=[])["ids"]
         if ids:
             self._collection.delete(ids=ids)
+            self._revision += 1
         return len(ids)
 
     def clear(self) -> None:
         """Delete every document (drops and recreates the collection)."""
         self._client.delete_collection(self._collection_name)
         self._collection = self._open_collection()
+        self._revision += 1
 
     # ------------------------------------------------------------------- reads
+
+    def signature(self) -> tuple[int, int]:
+        """Changes whenever the stored chunks change.
+
+        Combines this instance's write counter with the chunk count, so in-memory
+        caches (like the keyword index) know when to rebuild.
+        """
+        return (self._revision, self.count())
+
+    def get_embeddings(self, chunk_ids: Sequence[str]) -> dict[str, np.ndarray]:
+        """Stored vectors for the given chunk IDs (avoids re-embedding text)."""
+        if not chunk_ids:
+            return {}
+        result = self._collection.get(ids=list(chunk_ids), include=["embeddings"])
+        return {
+            id_: np.asarray(vec, dtype=np.float32)
+            for id_, vec in zip(result["ids"], result["embeddings"], strict=True)
+        }
 
     def count(self) -> int:
         """Total number of chunks stored."""

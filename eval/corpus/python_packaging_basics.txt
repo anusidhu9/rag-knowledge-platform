@@ -1,0 +1,13 @@
+Python Packaging Basics
+
+A Python package is a directory of modules that can be imported as a unit. Distributing a package means building it into an archive that tools such as pip can install.
+
+Virtual environments isolate each project's dependencies. Create one with "python -m venv .venv" and activate it before installing anything. This prevents version conflicts between projects and keeps the system Python clean.
+
+The pyproject.toml file is the standard place for project metadata and build configuration, defined by PEP 518 and PEP 621. It declares the build backend, such as setuptools or hatchling, along with the project name, version, and dependencies.
+
+Two distribution formats exist. A source distribution, or sdist, is a tar.gz archive of the source code that must be built on install. A wheel is a pre-built .whl archive that installs much faster because no build step is required; wheels for packages with compiled extensions are specific to a platform and Python version.
+
+Pinning dependency versions with "==" in a requirements file makes installations reproducible. Version specifiers such as "~=" allow compatible updates; for example "~=2.1" accepts 2.5 but not 3.0.
+
+An editable install, run with "pip install -e .", links the installed package to your working directory so code changes take effect without reinstalling. It is the usual way to develop a package locally.

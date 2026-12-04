@@ -90,3 +90,61 @@ A document is skipped when the store already holds the same `doc_id` (SHA-256 of
 
 ### Observation for Phase 4
 With MiniLM, a clearly relevant passage scored 0.38 and an unrelated one 0.23 for the same query. Absolute similarity values are low and close together for this model, so the relevance threshold (`min_relevance`, currently 0.25) must be calibrated on real queries rather than guessed.
+
+## Phase 4: Semantic and hybrid retrieval
+
+### Four interchangeable retrievers (`retrieval/`)
+All implement the same `Retriever` interface (`retrieve(query, top_k, doc_ids)` → `list[RetrievalResult]`), so the pipeline, UI, and evaluation can switch strategy with one setting (`RAG_RETRIEVAL_MODE`).
+
+| Mode | How it ranks | Strength | Weakness |
+|---|---|---|---|
+| `semantic` | cosine similarity of embeddings (ChromaDB) | paraphrases, synonyms | exact codes and rare names |
+| `bm25` | BM25 keyword relevance | exact terms, codes, names | different wording |
+| `tfidf` | TF-IDF cosine (scikit-learn) | simple baseline for Phase 7 | same as BM25, cruder |
+| `hybrid` (default) | Reciprocal Rank Fusion of semantic + BM25 | both | slightly more compute |
+
+### Tokenization for keyword search
+Lowercase, English stop words removed (scikit-learn's list), and compound tokens kept whole *and* split: `SEC-204` → `sec-204`, `sec`, `204`. A document mentioning "SEC-204" then matches queries for "SEC-204", "SEC 204", or "204". No stemming (keeps dependencies small; noted as a limitation).
+
+### Why a custom BM25 instead of `rank_bm25`
+Probing `rank_bm25.BM25Okapi` showed its IDF, `log((N − n + 0.5)/(n + 0.5))`, is **zero or negative** when a term occurs in half or more of the chunks. In a 4-document test, a chunk containing the query word "vpn" scored exactly 0, and in a 1-document corpus scores were negative. Small personal knowledge bases hit this constantly. `BM25Plus` avoids negatives but gives *every* chunk a positive score even with no shared words.
+We use the Lucene/Elasticsearch IDF, `log(1 + (N − n + 0.5)/(n + 0.5))`, always positive, built on scikit-learn's `CountVectorizer` sparse matrix (k1 = 1.5, b = 0.75). Per-(chunk, term) weights are precomputed, so a query just sums a few sparse columns. This also removed the `rank-bm25` dependency. The keyword index is rebuilt in memory only when the store's `signature()` changes (documents added or deleted).
+
+### Reciprocal Rank Fusion
+Cosine similarity and BM25 scores live on different, query-dependent scales, so adding them is meaningless without fragile normalization. RRF uses ranks only: `score = Σ weight / (k + rank)`, k = 60 (Cormack et al., 2009). Each method contributes its top 20 candidates (`candidate_pool`). Weights are configurable (`semantic_weight`, `keyword_weight`; default 1:1).
+
+### Relevance filtering: calibration
+RRF scores only order candidates; they never say whether *anything* is relevant. To support "insufficient evidence" answers, each hybrid candidate gets two absolute signals:
+- **semantic similarity:** cosine to the query, from stored vectors (keyword-only candidates are not re-embedded)
+- **keyword coverage:** IDF-weighted share of the query's distinct keywords present in the chunk, from 0 to 1. Query words found nowhere in the corpus count with maximum IDF, which lowers coverage for questions about topics the documents don't contain.
+
+A candidate is kept if **similarity ≥ `min_relevance` OR coverage ≥ `min_keyword_coverage`**.
+
+Calibration used `scripts/compare_retrievers.py` on the labeled sample set (`eval/`: 5 documents, 12 chunks, 22 answerable + 6 unanswerable questions):
+
+| Observation | Value |
+|---|---|
+| Similarity of best *relevant* chunk (answerable) | min 0.145, median 0.441, max 0.626 |
+| Similarity of best chunk (unanswerable) | min 0.113, median 0.182, max 0.485 |
+| "Aldus Manutius" → passage containing the name | similarity **0.145**, coverage **1.00** |
+| "incunabula" → passage containing the word | similarity **0.193**, coverage **1.00** |
+| Keyword coverage of relevant chunk, keyword-type queries | ≥ 0.61 |
+| Highest keyword coverage, unanswerable queries | 0.41 |
+
+Findings:
+1. **Similarity alone cannot separate relevant from irrelevant.** The ranges overlap: at 0.25, 91% of answerable queries are kept but only 67% of unanswerable ones are rejected. Exact-name queries have the *lowest* similarity of all, so a similarity-only filter discards exactly the results keyword search exists for.
+2. **Coverage separates exact-term queries cleanly** (≥ 0.61 vs ≤ 0.41), so `min_keyword_coverage = 0.6`.
+3. **Chosen: `min_relevance = 0.25`, `min_keyword_coverage = 0.6`.** Result: 22/22 answerable queries keep a relevant chunk, 4/6 unanswerable return nothing.
+4. **The two that slip through are near-topic questions**: "How do I make cold brew coffee?" (vs. an espresso guide, similarity 0.485) and "How much do solar panels cost to install?" (vs. a maintenance guide, 0.440). Retrieval scores cannot catch these; it requires understanding that the passage doesn't answer the question. **The Phase 5 prompt must instruct the LLM to refuse when the context doesn't support an answer.**
+
+Caveat: the margins are thin (e.g. one unanswerable query at 0.247 vs. the 0.25 threshold) and the set is small, so these values are a reasoned starting point, re-checked in Phase 7.
+
+### Ranking comparison (no filtering), and its limits
+| Retriever | Hit@1 | Hit@5 | MRR |
+|---|---|---|---|
+| hybrid | 0.86 | 1.00 | 0.932 |
+| semantic | 0.91 | 1.00 | 0.955 |
+| bm25 | 0.91 | 0.95 | 0.932 |
+| tfidf | 0.91 | 0.95 | 0.932 |
+
+With only 12 chunks, top-5 covers 40% of the corpus and every method is near the ceiling. Differences here are 1–2 queries and **not evidence that any method is better**. BM25/TF-IDF fail the paraphrased password question entirely (no shared keywords); hybrid and semantic do not. A larger, harder dataset for a real comparison is part of Phase 7.

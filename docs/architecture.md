@@ -40,9 +40,9 @@ question ─► retrieval ─────────────────►
 | `processing` | Text cleaning, chunking, metadata | 2 |
 | `embeddings` | Sentence Transformers wrapper, caching by content hash | 3 |
 | `vectorstore` | ChromaDB persistence, CRUD on documents | 3 |
-| `retrieval` | Semantic, BM25, hybrid, filtering | 4 |
+| `retrieval` | Semantic, BM25, TF-IDF, hybrid (RRF), relevance filtering | 4 |
 | `generation` | Prompt construction, LLM provider interface | 5 |
-| `evaluation` | Retrieval and answer-quality metrics | 7 |
+| `evaluation` | Labeled dataset loading (4); retrieval and answer-quality metrics (7) | 4, 7 |
 
 ## Data models
 
@@ -89,5 +89,24 @@ DocumentIndexer ──uses──► EmbeddingModel (protocol)  ◄── Sentenc
 ```
 
 Each stored chunk record holds: `id` (chunk ID), `embedding` (384 floats), `document` (chunk text), and `metadata` (chunk fields + document fields: `filename`, `file_type`, `content_hash`, `page_count`, `num_chunks`, `chunk_size`, `chunk_overlap`, `indexed_at`).
+
+## Retrieval API (Phase 4)
+
+```python
+from rag_platform.retrieval import build_retriever
+
+retriever = build_retriever()  # mode from settings: hybrid | semantic | bm25 | tfidf
+for r in retriever.retrieve("What does policy SEC-204 require?", top_k=5):
+    print(r.chunk.filename, r.chunk.page_number, r.score, r.semantic_score, r.keyword_coverage)
+```
+
+```
+               ┌─► store.query(query_vector, 20) ──► semantic ranking ─┐
+query ─► embed ┤                                                       ├─► RRF ─► filter ─► top_k
+               └─► BM25 (in-memory, auto-refresh) ─► keyword ranking ──┘    (similarity ≥ 0.25
+                                                                             OR coverage ≥ 0.6)
+```
+
+`RetrievalResult` carries the evidence for each hit (`score`, `semantic_score`, `keyword_score`, `keyword_coverage`), which the UI will show to users.
 
 This document is updated as each phase is implemented.

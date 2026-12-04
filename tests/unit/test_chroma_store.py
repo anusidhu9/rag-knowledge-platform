@@ -133,4 +133,21 @@ def test_rejects_different_embedding_model(settings, fake_embedder):
 
 def test_rejects_mismatched_lengths(store, fake_embedder):
     with pytest.raises(ValueError, match="3 chunks but 2 embeddings"):
-        store.add_chunks(make_chunks(), np.zeros((2, 64), dtype=np.float32))
+        store.add_chunks(make_chunks(), np.zeros((2, 512), dtype=np.float32))
+
+
+def test_signature_changes_on_every_write(store, fake_embedder):
+    before = store.signature()
+    add_doc(store, fake_embedder)
+    after_add = store.signature()
+    store.delete_document("doc1")
+    after_delete = store.signature()
+    assert len({before, after_add, after_delete}) == 3
+
+
+def test_get_embeddings_returns_stored_vectors(store, fake_embedder):
+    chunks = add_doc(store, fake_embedder)
+    vectors = store.get_embeddings([chunks[0].chunk_id, "missing-id"])
+    assert set(vectors) == {chunks[0].chunk_id}
+    assert np.allclose(vectors[chunks[0].chunk_id], fake_embedder.embed_query(TEXTS[0]), atol=1e-6)
+    assert store.get_embeddings([]) == {}

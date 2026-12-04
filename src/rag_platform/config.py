@@ -11,6 +11,7 @@ Secrets such as LLM API keys are read the same way and are never hardcoded.
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -49,8 +50,18 @@ class Settings(BaseSettings):
     collection_name: str = "documents"
 
     # --- Retrieval ---
+    retrieval_mode: Literal["hybrid", "semantic", "bm25", "tfidf"] = "hybrid"
     top_k: int = Field(default=5, gt=0)
-    min_relevance: float = Field(default=0.25, ge=0.0, le=1.0)
+    # Relevance filter (hybrid): keep a chunk if EITHER signal passes.
+    # Calibrated on eval/ in Phase 4; see docs/methodology.md.
+    min_relevance: float = Field(default=0.25, ge=-1.0, le=1.0, description="Min cosine similarity")
+    min_keyword_coverage: float = Field(
+        default=0.6, ge=0.0, le=1.0, description="Min IDF-weighted share of query keywords"
+    )
+    candidate_pool: int = Field(default=20, gt=0, description="Candidates per method before fusion")
+    rrf_k: int = Field(default=60, gt=0)
+    semantic_weight: float = Field(default=1.0, ge=0.0)
+    keyword_weight: float = Field(default=1.0, ge=0.0)
 
     # --- LLM generation (provider chosen in Phase 5) ---
     llm_provider: str = "none"

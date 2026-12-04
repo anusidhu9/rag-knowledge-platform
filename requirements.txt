@@ -12,9 +12,8 @@ pymupdf==2.2
 sentence-transformers==6.3.0
 chromadb==1.5.9
 
-# --- Retrieval & evaluation ---
+# --- Retrieval & evaluation (BM25 is implemented on scikit-learn) ---
 scikit-learn==1.9.1
-rank-bm25==0.2.2
 
 # --- API ---
 fastapi==0.165.1
