@@ -1,0 +1,46 @@
+# Architecture
+
+## Design principles
+
+1. **Core library first.** All RAG logic lives in `src/rag_platform`. The FastAPI app (`api/`) and Streamlit app (`ui/`) only call into it. This keeps logic testable without a UI and lets both front ends share one implementation.
+2. **One module per pipeline stage.** Each stage has one job and a small interface, so it can be tested and swapped independently.
+3. **Configuration in one place.** `config.py` holds every tunable value; secrets come only from environment variables or `.env`.
+4. **Pluggable LLM providers.** Generation goes through a provider interface, so changing the LLM (local or hosted) needs no changes elsewhere.
+5. **Laptop-friendly.** CPU-only PyTorch, a small embedding model, an embedded vector DB, and batched processing to keep memory low.
+
+## Data flow
+
+### Indexing (on upload)
+
+```
+file ─► ingestion  ─► processing ─► embeddings ─► vectorstore
+        validate,      clean,        encode         persist chunks,
+        extract text   chunk with    chunks         vectors, metadata
+        per page       metadata      (skip if file
+                                     hash unchanged)
+```
+
+### Querying
+
+```
+question ─► retrieval ─────────────────► generation ─► answer + citations
+            semantic (ChromaDB)            prompt with
+            + keyword (BM25)               retrieved context;
+            → hybrid fusion                refuse if evidence
+            → relevance filter             is insufficient
+```
+
+## Modules
+
+| Module | Responsibility | Phase |
+|---|---|---|
+| `config` | Typed settings from env / `.env` | 1 |
+| `ingestion` | File type/size validation, PDF/TXT text extraction | 2 |
+| `processing` | Text cleaning, chunking, metadata | 2 |
+| `embeddings` | Sentence Transformers wrapper, caching by content hash | 3 |
+| `vectorstore` | ChromaDB persistence, CRUD on documents | 3 |
+| `retrieval` | Semantic, BM25, hybrid, filtering | 4 |
+| `generation` | Prompt construction, LLM provider interface | 5 |
+| `evaluation` | Retrieval and answer-quality metrics | 7 |
+
+This document is updated as each phase is implemented.

@@ -1,0 +1,35 @@
+# RAG Knowledge Platform: runtime and development dependencies.
+# Versions are pinned so every install behaves the same.
+#
+# Install PyTorch (CPU-only) FIRST, separately, to avoid the multi-GB CUDA build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# (Verified with torch 2.15.0+cpu on Python 3.14, Windows 11.)
+
+# --- Document processing ---
+pymupdf==2.2
+
+# --- Embeddings & vector store ---
+sentence-transformers==6.3.0
+chromadb==1.5.9
+
+# --- Retrieval & evaluation ---
+scikit-learn==1.9.1
+rank-bm25==0.2.2
+
+# --- API ---
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+
+# --- User interface ---
+streamlit==1.68.0
+
+# --- Configuration ---
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+# --- Development & testing ---
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+ruff==0.17.6

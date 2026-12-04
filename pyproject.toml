@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-knowledge-platform"
+version = "0.1.0"
+description = "Retrieval-Augmented Generation platform for document Q&A, built with open-source tools."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# Runtime dependencies are listed in requirements.txt (pinned for reproducibility).
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
+markers = [
+    "integration: slower tests that load models or touch the vector store",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

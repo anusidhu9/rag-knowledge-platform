@@ -1,0 +1,63 @@
+"""Central application settings.
+
+All tunable values live here, not scattered through the code. Values come
+from (highest priority first):
+  1. Environment variables, e.g. ``RAG_CHUNK_SIZE=800``
+  2. A local ``.env`` file (never committed; see ``.env.example``)
+  3. The defaults below
+
+Secrets such as LLM API keys are read the same way and are never hardcoded.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="RAG_",
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # --- Storage paths ---
+    data_dir: Path = PROJECT_ROOT / "data"
+    upload_dir: Path = PROJECT_ROOT / "data" / "raw"
+    chroma_dir: Path = PROJECT_ROOT / "data" / "chroma"
+
+    # --- Upload validation ---
+    max_upload_mb: int = Field(default=20, gt=0)
+    allowed_extensions: tuple[str, ...] = (".pdf", ".txt")
+
+    # --- Chunking ---
+    chunk_size: int = Field(default=800, gt=0, description="Characters per chunk")
+    chunk_overlap: int = Field(default=120, ge=0)
+
+    # --- Embeddings ---
+    # all-MiniLM-L6-v2: ~90 MB, 384-dim vectors, fast on CPU; a good fit for 8 GB RAM.
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_batch_size: int = Field(default=32, gt=0)
+
+    # --- Vector store ---
+    collection_name: str = "documents"
+
+    # --- Retrieval ---
+    top_k: int = Field(default=5, gt=0)
+    min_relevance: float = Field(default=0.25, ge=0.0, le=1.0)
+
+    # --- LLM generation (provider chosen in Phase 5) ---
+    llm_provider: str = "none"
+    llm_model: str = ""
+    llm_api_key: SecretStr | None = None
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return a cached Settings instance (read the environment once)."""
+    return Settings()
