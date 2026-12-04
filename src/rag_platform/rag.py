@@ -24,7 +24,9 @@ from rag_platform.retrieval import RetrievalResult, Retriever, build_retriever
 
 AnswerStatus = Literal["answered", "insufficient_evidence", "retrieval_only"]
 
-_CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+# "[1]" or "[1, 3]". Some models (e.g. gpt-oss) use CJK brackets "【1】" or
+# full-width "［1］"; these are accepted too (found in live testing).
+_CITATION = re.compile(r"[\[【［]\s*(\d+(?:\s*,\s*\d+)*)\s*[\]】］]")
 _REFUSAL_PATTERNS = (
     "don't have enough information",
     "do not have enough information",
@@ -65,7 +67,11 @@ class RAGAnswer:
 
 
 def parse_citations(answer: str) -> list[int]:
-    """All citation numbers in order of first appearance: "[2][1, 3]" -> [2, 1, 3]."""
+    """All citation numbers in order of first appearance: "[2][1, 3]" -> [2, 1, 3].
+
+    >>> parse_citations("Cheaper books【1】 and italic type [2].")
+    [1, 2]
+    """
     numbers: list[int] = []
     for group in _CITATION.findall(answer):
         for n in group.split(","):

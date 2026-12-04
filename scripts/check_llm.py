@@ -46,12 +46,19 @@ def main() -> int:
         reply = llm.chat(
             [{"role": "user", "content": "Reply with exactly the word: ready"}],
             temperature=0.0,
-            max_tokens=10,
+            # Reasoning models (e.g. gpt-oss) "think" before replying and spend
+            # tokens on it; with a tiny budget they return an empty reply.
+            max_tokens=300,
         )
     except LLMError as exc:
         print(f"\nFailed: {exc}")
         return 1
     print(f"\nTest request succeeded. Model replied: {reply!r}")
+    if not reply:
+        print(
+            "Warning: the reply was empty. Reasoning models can use the whole token budget "
+            "for thinking; try a larger RAG_LLM_MAX_TOKENS or a different model."
+        )
     return 0
 
 

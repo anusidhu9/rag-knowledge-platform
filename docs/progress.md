@@ -96,3 +96,7 @@
 - Truncated retrieval-method dropdown; short names plus caption and tooltip now.
 - Table numbers rendered as small badges; now plain text.
 - Developer "Deploy" button visible; toolbar set to viewer mode.
+
+### Follow-up: live LLM check (2026-12-04)
+- Groq key configured locally (`.env`, git-ignored). Three free-tier chat models answered sample questions correctly with citations and refused both near-topic unanswerable questions.
+- Fixed: citations in `【1】` style (gpt-oss-120b) were not recognized; `check_llm.py` gave reasoning models too few tokens.

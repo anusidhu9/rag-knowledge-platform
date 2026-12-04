@@ -191,7 +191,7 @@ Phase 4 showed retrieval filtering cannot reject near-topic questions ("cold bre
 FastAPI, with Pydantic request/response models, so the OpenAPI docs at `/docs` are generated from the code. Heavy components are built once per process and shared. Uploads are read with a hard size cap (never more than limit + 1 bytes in memory). See [api.md](api.md).
 
 ### Verification status
-Every component around the LLM (HTTP format, retries, rate limits, error mapping, prompt content, citation parsing, refusal detection, API status codes) is tested against a mock HTTP server and scripted fake models. **Live behaviour of a real model, in particular whether it refuses near-topic unanswerable questions, still needs to be verified with an API key** and will be measured systematically in Phase 7 (faithfulness evaluation).
+Every component around the LLM (HTTP format, retries, rate limits, error mapping, prompt content, citation parsing, refusal detection, API status codes) is tested against a mock HTTP server and scripted fake models. Live behaviour was spot-checked with Groq afterwards (see *Live verification* below) and will be measured systematically in Phase 7 (faithfulness evaluation).
 
 ## Phase 6: Streamlit user interface
 
@@ -210,3 +210,18 @@ Every component around the LLM (HTTP format, retries, rate limits, error mapping
 ### Testing
 - `streamlit.testing.v1.AppTest` runs the real script headlessly with fake components: startup metrics, onboarding hint, chat with an LLM (citations shown), retrieval-only mode, refusal, chat history and clearing, and the Search tab.
 - **Visual check:** screenshots were taken by driving the real app in Microsoft Edge (Playwright, in a separate throwaway environment). They revealed problems the automated tests could not: the chat input rendered between messages (inside tabs, `st.chat_input` is placed inline, so messages are now drawn into a container created before it), a truncated dropdown, oddly styled table numbers, and a visible developer "Deploy" button. All were fixed and re-checked.
+
+### Live verification with Groq (2026-12-04)
+After a Groq key was configured, three chat models available on the free tier were run through the full pipeline on the sample corpus (4 questions each):
+
+| Question | qwen/qwen3.8-27b | openai/gpt-oss-20b | openai/gpt-oss-120b |
+|---|---|---|---|
+| VPN error 809 (answerable) | ✅ correct, cited | ✅ correct, cited | ✅ correct, cited |
+| Who was Aldus Manutius? (exact name) | ✅ correct, cited | ✅ correct, cited | ✅ correct, cited as `【1】` |
+| How do I make cold brew coffee? (near-topic, unanswerable) | ✅ refused | ✅ refused | ✅ refused |
+| How much do solar panels cost to install? (near-topic, unanswerable) | ✅ refused | ✅ refused | ✅ refused |
+
+- The two near-topic questions that **passed the retrieval filter** in Phase 4 were **refused by every model**: the grounding prompt covers the gap retrieval scores cannot. This is a 12-request spot check, not a measurement; Phase 7 evaluates faithfulness systematically.
+- **Bug found:** `gpt-oss-120b` cites with CJK brackets `【1】`; the parser only accepted `[1]` and wrongly warned "no citations". Fixed (`【】` and full-width `［］` accepted) with a regression test.
+- **Bug found:** `check_llm.py` allowed 10 tokens; reasoning models (`gpt-oss`) spend tokens "thinking" first and returned an empty reply. Raised to 300 and added a hint for empty replies.
+- **Choice:** `qwen/qwen3.8-27b`: correct answers, standard `[n]` citations, refusals followed exactly. The gpt-oss models work equally well after the fixes.

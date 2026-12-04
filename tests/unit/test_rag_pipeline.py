@@ -51,8 +51,19 @@ def pipeline(reply, results=RESULTS, settings=None):
 
 
 def test_parse_citations():
-    assert parse_citations("A [2]. B [1, 3][2]. C [ 4 ].") == [2, 1, 3]
+    assert parse_citations("A [2]. B [1, 3][2]. C [ 4 ].") == [2, 1, 3, 4]
     assert parse_citations("no citations") == []
+
+
+def test_parse_citations_accepts_cjk_and_fullwidth_brackets():
+    """Regression: openai/gpt-oss-120b on Groq cited as 【1】, which was missed."""
+    assert parse_citations("Italic type was introduced【1】 and octavos［2］.") == [1, 2]
+
+
+def test_cjk_citation_is_not_flagged_as_missing(settings):
+    rag, _ = pipeline("Passwords need 14 characters【1】.", settings=settings)
+    answer = rag.ask("q")
+    assert answer.cited_numbers == [1] and answer.warnings == []
 
 
 @pytest.mark.parametrize(
