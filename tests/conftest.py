@@ -45,3 +45,53 @@ def settings(tmp_path) -> Settings:
         chunk_overlap=40,
         max_upload_mb=1,
     )
+
+
+class FakeEmbedder:
+    """Fast, deterministic stand-in for a real embedding model.
+
+    Each word is hashed into one of ``dimension`` buckets (a "hashing
+    bag-of-words"), so texts sharing words get similar vectors. That is
+    enough to test storage, ranking, and skipping logic without loading
+    PyTorch. ``calls`` counts how many texts were embedded.
+    """
+
+    model_name = "fake-embedder"
+
+    def __init__(self, dimension: int = 64):
+        self._dimension = dimension
+        self.calls = 0
+
+    @property
+    def dimension(self) -> int:
+        return self._dimension
+
+    def embed_documents(self, texts):
+        import zlib
+
+        import numpy as np
+
+        self.calls += len(texts)
+        vectors = np.zeros((len(texts), self._dimension), dtype=np.float32)
+        for row, text in enumerate(texts):
+            for word in text.lower().split():
+                word = word.strip(".,;:!?()\"'")
+                if word:
+                    vectors[row, zlib.crc32(word.encode()) % self._dimension] += 1.0
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        return vectors / np.where(norms == 0, 1.0, norms)
+
+    def embed_query(self, text):
+        return self.embed_documents([text])[0]
+
+
+@pytest.fixture
+def fake_embedder() -> FakeEmbedder:
+    return FakeEmbedder()
+
+
+@pytest.fixture
+def store(settings, fake_embedder):
+    from rag_platform.vectorstore import ChromaVectorStore
+
+    return ChromaVectorStore(settings.chroma_dir, "test_collection", fake_embedder.model_name)

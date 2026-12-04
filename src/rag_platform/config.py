@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     # all-MiniLM-L6-v2: ~90 MB, 384-dim vectors, fast on CPU; a good fit for 8 GB RAM.
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_batch_size: int = Field(default=32, gt=0)
+    embedding_device: str = "cpu"
 
     # --- Vector store ---
     collection_name: str = "documents"

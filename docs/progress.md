@@ -29,3 +29,19 @@
 **Issues found and fixed during this phase**
 - `Path.suffix` treats `.pdf` / `..pdf` as having no extension, so sanitization dropped the extension. Replaced with an explicit extension parser shared by validation and sanitization.
 - Plain-text PDF extraction lost paragraph breaks, which merged paragraphs into the same chunk. Switched to block-mode extraction; added a regression test.
+
+## Phase 3: Embedding generation and vector database ✅
+
+**Completed:** 2026-12-03
+
+- `embeddings/embedder.py`: lazy, thread-safe, offline-first Sentence Transformers wrapper producing normalized float32 vectors; `EmbeddingModel` protocol.
+- `vectorstore/chroma_store.py`: persistent ChromaDB store (cosine HNSW) with add/upsert, query with document filter, list/get/delete documents, clear, and an embedding-model mismatch guard.
+- `indexing.py`: `DocumentIndexer` skips unchanged documents (content hash + chunk settings), detects duplicates under new names, re-indexes safely when settings change.
+- `scripts/index_documents.py`: `add` / `list` / `search` / `delete` / `clear` commands.
+- Tests: 86 passing. Unit tests use a fake hashing embedder (fast, no PyTorch); integration tests use the real model and check normalization, paraphrase similarity, and that semantic search finds the correct page.
+
+**Issues found and fixed during this phase**
+- ChromaDB's `get_or_create_collection` silently ignores settings for an existing collection. Added an explicit embedding-model check.
+- The model contacted huggingface.co on every load (slower, rate-limit warning, fails offline). It now loads from the local cache first.
+- Measured a ~16 s library import time on Windows; mitigated by lazy, once-per-process loading (documented).
+- Filtered a ChromaDB-internal `DeprecationWarning` on Python 3.14 (third-party code).

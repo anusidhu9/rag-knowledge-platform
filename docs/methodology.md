@@ -62,3 +62,31 @@ Known trade-off: a genuinely hyphenated compound split exactly at a line end (`w
 **Deterministic IDs** (`{doc_id}-p{page}-c{index}`) mean re-processing the same file produces the same IDs, so vector-store writes in Phase 3 can be idempotent upserts.
 
 **No LangChain.** The splitter is ~80 lines of tested code. That avoids a large dependency and keeps the algorithm visible.
+
+## Phase 3: Embeddings and vector database
+
+### Embeddings (`embeddings/embedder.py`)
+- **Model:** `all-MiniLM-L6-v2`: 384 dimensions, 88 MB on disk, ~620 MB process memory once PyTorch is loaded. It embedded 256 passages in 0.9 s on the development laptop's CPU.
+- **Normalized vectors:** every vector has length 1, so cosine similarity is a plain dot product and scores are comparable across queries.
+- **Lazy, shared loading:** the model loads on the first `embed_*` call, once per process (thread-safe). Commands that embed nothing (e.g. re-running indexing on unchanged files) never load PyTorch at all.
+- **Offline-first loading:** the model is loaded from the local Hugging Face cache with `local_files_only=True`. Only if it isn't cached yet is it downloaded. This avoids a network check on every start, works offline, and removes HF Hub rate-limit warnings.
+- **Protocol interface:** the rest of the code depends only on `EmbeddingModel` (`model_name`, `dimension`, `embed_documents`, `embed_query`). Unit tests use a fake hashing embedder, so they run in seconds without PyTorch.
+
+**Startup cost measured:** `import sentence_transformers` takes ~16 s on this Windows laptop (spread across `transformers`, `torch.distributed` and `sklearn.metrics` imports; Windows Defender scanning many small files makes it worse); loading the model itself takes ~2 s. Because loading is lazy and shared, this cost is paid once per process. The Streamlit app (Phase 6) will keep the model in memory.
+
+### Vector store (`vectorstore/chroma_store.py`)
+- **ChromaDB `PersistentClient`:** an embedded database in `data/chroma/`, with no server process. Telemetry is disabled.
+- **Cosine space HNSW index:** an approximate nearest-neighbour graph, so queries don't compare against every vector. Chroma returns cosine *distance*; we convert it to similarity (`1 - distance`).
+- **Model guard:** the embedding model's name is stored in the collection metadata. `get_or_create_collection` silently ignores settings for an existing collection, so the store checks explicitly and raises `EmbeddingModelMismatchError`. Vectors from two different models are not comparable, and mixing them would silently corrupt results.
+- **No separate document table:** document-level fields (filename, page count, chunk settings, timestamp) are stored on each chunk's metadata, so ChromaDB is the single source of truth. Listing documents aggregates these metadata entries, which is fine at laptop scale (tens of thousands of chunks).
+- **Batched upserts** respect Chroma's maximum batch size (5,461 records). Deterministic chunk IDs make writes idempotent.
+
+### Avoiding repeated embedding (`indexing.py`)
+A document is skipped when the store already holds the same `doc_id` (SHA-256 of its bytes) **and** it was chunked with the same `chunk_size`/`chunk_overlap`. Consequences:
+- Re-running indexing on a folder only embeds new or changed files. Measured: second run over 3 files took 0.0 s and never loaded the model.
+- The same file under a different name is recognized as a duplicate.
+- Changing chunk settings triggers re-indexing, and old chunks are removed so no stale chunks remain.
+- New embeddings are computed **before** old chunks are deleted, so a failure mid-way keeps the previous version searchable.
+
+### Observation for Phase 4
+With MiniLM, a clearly relevant passage scored 0.38 and an unrelated one 0.23 for the same query. Absolute similarity values are low and close together for this model, so the relevance threshold (`min_relevance`, currently 0.25) must be calibrated on real queries rather than guessed.

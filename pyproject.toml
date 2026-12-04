@@ -18,6 +18,10 @@ where = ["src"]
 testpaths = ["tests", "src"]
 pythonpath = ["src", "."]
 addopts = "-ra --doctest-modules"
+filterwarnings = [
+    # Third-party issue in chromadb on Python 3.14; not our code.
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:chromadb",
+]
 markers = [
     "integration: slower tests that load models or touch the vector store",
 ]

@@ -115,7 +115,8 @@ pip install -e .
 
 copy .env.example .env      # optional: adjust settings
 
-pytest                      # verify the setup
+pytest                      # verify the setup (~40 s; downloads the model once)
+pytest -m "not integration"  # fast unit tests only (~5 s)
 ```
 
 > If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
@@ -130,8 +131,8 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 |---|---|---|
 | 1 | Project initialization and GitHub setup | ✅ Complete |
 | 2 | Document ingestion and preprocessing | ✅ Complete |
-| 3 | Embedding generation and vector database | ⏳ Next |
-| 4 | Semantic and hybrid retrieval | ⬜ Planned |
+| 3 | Embedding generation and vector database | ✅ Complete |
+| 4 | Semantic and hybrid retrieval | ⏳ Next |
 | 5 | Complete RAG pipeline (LLM generation) | ⬜ Planned |
 | 6 | Streamlit user interface | ⬜ Planned |
 | 7 | Evaluation and performance comparison | ⬜ Planned |
@@ -168,6 +169,24 @@ Retrieval-Augmented Generation (RAG) improves the factual accuracy of language
 models by grounding their answers in external documents. ...
 ```
 
+### Build and query the vector index
+
+```powershell
+python scripts/index_documents.py add path\to\folder      # index all PDF/TXT files
+python scripts/index_documents.py list                      # show indexed documents
+python scripts/index_documents.py search "How does HNSW speed up search?"
+python scripts/index_documents.py delete <DOC_ID>
+```
+
+```
+  [indexed  ] copy_of_vdb.txt: Indexed 1 chunks in 7.6s.
+  [indexed  ] sample_rag.pdf: Indexed 2 chunks in 0.0s.
+  [skipped  ] vector_databases.txt: Already indexed, unchanged (same content as 'copy_of_vdb.txt').
+```
+
+Re-running `add` on the same folder skips unchanged files without loading the model.
+The first run downloads the embedding model (~90 MB) to the Hugging Face cache; after that everything works offline.
+
 ### From Python
 
 ```python
@@ -177,6 +196,12 @@ from rag_platform.processing import chunk_document
 doc = load_file("report.pdf")
 for chunk in chunk_document(doc)[:3]:
     print(chunk.filename, chunk.page_number, chunk.text[:80])
+
+from rag_platform.indexing import build_indexer
+
+indexer = build_indexer()
+indexer.index_file("report.pdf")
+hits = indexer.store.query(indexer.embedder.embed_query("What is RAG?"), top_k=3)
 ```
 
 ## Screenshots and evaluation results
@@ -190,6 +215,8 @@ Current limitations:
 - **Complex layouts:** multi-column pages, tables, and headers/footers are extracted in reading order but not structurally parsed.
 - **Chunks don't cross pages:** a paragraph split by a page break becomes two chunks.
 - **CPU only:** embedding large document sets will take minutes rather than seconds.
+- **Slow first start:** importing the ML libraries takes ~15-20 s on Windows; the model is then kept in memory.
+- **Changing the embedding model** requires clearing and re-building the index (the app detects this and refuses to mix models).
 
 ## License
 

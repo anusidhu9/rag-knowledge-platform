@@ -67,4 +67,27 @@ chunks = chunk_document(doc)  # list[Chunk], ready to embed
 
 Errors are raised as `DocumentValidationError` (rejected upload) or `DocumentParseError` (file could not be read), both subclasses of `ValueError` with user-friendly messages.
 
+## Indexing API (Phase 3)
+
+```python
+from rag_platform.indexing import build_indexer
+
+indexer = build_indexer()                       # real model + ChromaDB from settings
+result = indexer.index_file("report.pdf")       # or index_bytes(filename, data) for uploads
+print(result.status, result.num_chunks)         # "indexed" | "reindexed" | "skipped"
+
+store = indexer.store
+store.list_documents()                          # [IndexedDocument(...), ...]
+hits = store.query(indexer.embedder.embed_query("question"), top_k=5)
+store.delete_document(result.doc_id)
+```
+
+```
+DocumentIndexer ──uses──► EmbeddingModel (protocol)  ◄── SentenceTransformerEmbedder (real)
+       │                                              ◄── FakeEmbedder (tests)
+       └──uses──► ChromaVectorStore ──► data/chroma/ (persistent)
+```
+
+Each stored chunk record holds: `id` (chunk ID), `embedding` (384 floats), `document` (chunk text), and `metadata` (chunk fields + document fields: `filename`, `file_type`, `content_hash`, `page_count`, `num_chunks`, `chunk_size`, `chunk_overlap`, `indexed_at`).
+
 This document is updated as each phase is implemented.
