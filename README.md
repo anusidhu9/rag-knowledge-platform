@@ -4,7 +4,7 @@ A Retrieval-Augmented Generation (RAG) application that lets you upload document
 
 Built entirely with free and open-source tools and designed to run on an ordinary laptop (8 GB RAM, CPU only).
 
-> **Status:** 🚧 In active development (Phase 6 of 9 complete). See [Development progress](#development-progress).
+> **Status:** 🚧 In active development (Phase 7 of 9 complete). See [Development progress](#development-progress).
 
 ![Chat interface](docs/images/chat.png)
 
@@ -158,7 +158,7 @@ All settings live in [`src/rag_platform/config.py`](src/rag_platform/config.py) 
 | 4 | Semantic and hybrid retrieval | ✅ Complete |
 | 5 | Complete RAG pipeline (LLM generation) and REST API | ✅ Complete |
 | 6 | Streamlit user interface | ✅ Complete |
-| 7 | Evaluation and performance comparison | ⏳ Next |
+| 7 | Evaluation and performance comparison | ✅ Complete |
 | 8 | Testing, optimization, and documentation | ⬜ Planned |
 | 9 | Deployment and final presentation | ⬜ Planned |
 
@@ -171,7 +171,8 @@ Detailed log: [docs/progress.md](docs/progress.md).
 - [Requirements](docs/requirements.md)
 - [API reference](docs/api.md)
 - [Development progress](docs/progress.md)
-- Evaluation results and deployment guide will be added in their phases.
+- [Evaluation](docs/evaluation.md): methods, results, and how the evaluation itself was validated
+- Deployment guide will be added in Phase 9.
 
 ## Usage examples
 
@@ -232,6 +233,16 @@ Hybrid retrieval keeps exact-term matches that semantic search alone would disca
 ```powershell
 python scripts/compare_retrievers.py --show-misses
 ```
+
+### Run the evaluation
+
+```powershell
+python scripts/evaluate.py beir        # retrieval methods on BEIR SciFact (downloads ~5 MB once)
+python scripts/evaluate.py retrieval   # retrieval on the labeled sample set
+python scripts/evaluate.py answers     # full RAG answers + LLM judge (needs an LLM in .env)
+```
+
+Results are written to `eval/results/`. Answer runs save after every question and resume if interrupted.
 The first run downloads the embedding model (~90 MB) to the Hugging Face cache; after that everything works offline.
 
 ### Ask questions
@@ -283,9 +294,31 @@ answer = build_pipeline().ask("What is RAG?")
 print(answer.status, answer.answer, [s.label for s in answer.cited_sources])
 ```
 
-## Evaluation results (preliminary)
+## Evaluation results
 
-On the sample set (`eval/`: 5 documents, 22 answerable + 6 unanswerable questions), the hybrid relevance filter keeps a relevant passage for **22/22** answerable questions and returns nothing for **4/6** unanswerable ones. The remaining two are near-topic questions that need the LLM's judgment (Phase 5). The sample is too small to rank retrieval methods against each other; details and caveats in [docs/methodology.md](docs/methodology.md#phase-4-semantic-and-hybrid-retrieval). Full evaluation comes in Phase 7.
+Full report with methodology and limitations: **[docs/evaluation.md](docs/evaluation.md)**.
+
+**Retrieval on [BEIR SciFact](https://github.com/beir-cellar/beir)** (5,183 abstracts, 300 expert-labeled queries, CPU):
+
+| Method | nDCG@10 | Recall@10 | MRR@10 | Time/query |
+|---|---|---|---|---|
+| **Hybrid (BM25 + semantic, RRF)** | **0.705** | **0.845** | **0.667** | 23 ms |
+| Semantic (all-MiniLM-L6-v2) | 0.689 | 0.830 | 0.648 | 19 ms |
+| BM25 | 0.630 | 0.770 | 0.592 | 2 ms |
+| TF-IDF (baseline) | 0.573 | 0.727 | 0.528 | 5 ms |
+
+Hybrid beats the TF-IDF baseline by **+23% nDCG@10** and BM25 by +12% (both significant, paired bootstrap 95% CI); its gain over semantic alone (+0.016) is not significant on this dataset.
+
+**End-to-end answers** on a labeled set built to be tricky (63 answerable questions incl. distractors, multi-document and PDF-page questions, + 13 unanswerable), generator `qwen/qwen3.8-27b` via Groq:
+
+| Metric | Result |
+|---|---|
+| Answers stating all expected facts | **100%** (63/63) |
+| Faithful to the sources (LLM judge, gpt-oss-120b) | **100%** |
+| Citation accuracy | 97% (2 invalid citation numbers, flagged by the app) |
+| Unanswerable questions correctly refused | **100%** (13/13): 3 by the retrieval filter, 10 by the model |
+
+The labeled set is small and developer-written, so it tests specific behaviours rather than general quality; see the report's limitations.
 
 ## Screenshots
 

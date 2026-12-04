@@ -14,7 +14,7 @@
 | F8 | Say "not enough information" when evidence is insufficient | 5 ✅ |
 | F9 | Streamlit UI: upload, chat, sources and passages, document management | 6 ✅ |
 | F10 | REST API for ingestion, search, and Q&A | 5 ✅ |
-| F11 | Evaluation: Precision@k, Recall@k, MRR, answer relevance, faithfulness | 7 |
+| F11 | Evaluation: Precision@k, Recall@k, MRR, answer relevance, faithfulness | 7 ✅ |
 
 ## Non-functional requirements
 

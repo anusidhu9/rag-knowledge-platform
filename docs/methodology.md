@@ -225,3 +225,24 @@ After a Groq key was configured, three chat models available on the free tier we
 - **Bug found:** `gpt-oss-120b` cites with CJK brackets `【1】`; the parser only accepted `[1]` and wrongly warned "no citations". Fixed (`【】` and full-width `［］` accepted) with a regression test.
 - **Bug found:** `check_llm.py` allowed 10 tokens; reasoning models (`gpt-oss`) spend tokens "thinking" first and returned an empty reply. Raised to 300 and added a hint for empty replies.
 - **Choice:** `qwen/qwen3.8-27b`: correct answers, standard `[n]` citations, refusals followed exactly. The gpt-oss models work equally well after the fixes.
+
+## Phase 7: Evaluation
+
+Full results: [evaluation.md](evaluation.md). Code: `rag_platform/evaluation/` (`metrics.py`, `retrieval_eval.py`, `answer_eval.py`, `beir.py`, `corpus.py`) and `scripts/evaluate.py`.
+
+### Decisions
+- **Two datasets.** Expanding the own set (5 → 11 documents, 28 → 76 questions) still left only 25 chunks, so every method found the answer in its top 5 and no difference was significant. Ranking methods need a large corpus, so retrieval is compared on **BEIR SciFact** (17k chunks), the standard public benchmark, while the own set tests what SciFact cannot: answers, citations, PDF pages and refusals.
+- **SciFact through the real pipeline**: documents are indexed with the app's own cleaning, chunking and ChromaDB code, so the numbers describe this system, not an idealized setup. Downloaded into `data/` (git-ignored), never committed.
+- **Harder own set**: distractor documents state *different* facts on the same topic (pour-over vs. espresso ratio, microinverters vs. string inverters), multi-document questions, a 3-page PDF with page-labeled evidence, and near-topic unanswerable questions. The PDF is rendered in memory from a text source (deterministic bytes, so the index is stable), so no binary is committed.
+- **Metrics**: Hit@k, MRR, Recall@k (over evidence items, so multi-document questions count both documents), Precision@k, nDCG@k. **Paired bootstrap** confidence intervals decide whether a difference between methods is real.
+- **Answer scoring is layered**: deterministic checks (expected facts, citation correctness, refusal status) plus an LLM judge for faithfulness and relevance. The judge is a different model (gpt-oss-120b) from the generator (qwen3.8-27b) to reduce self-preference; its verdicts complement the deterministic checks, never replace them.
+- **Free-tier friendly**: ~140 requests per full run (the limit is 1,000/day), pacing plus waiting out 429 responses for the 8,000 tokens/minute limit, and progress saved after each question so a run resumes. Saved answers can be re-scored without new LLM calls.
+
+### Evaluating the evaluation
+- Inspecting failures found **scorer bugs, not model bugs**: gpt-oss writes `1 : 16` / `4 – 5` with narrow no-break spaces, and ranges like `90–96`. The matcher now normalizes these (regression tests); a first fix was too loose for `pytest.mark.parametrize`, which a re-run caught.
+- The scorer's false-accept rate was measured by scoring every question against every other answer: 1.2%, mostly pairs sharing a fact.
+
+### Results in brief
+- SciFact nDCG@10: hybrid 0.705, semantic 0.689, BM25 0.630, TF-IDF 0.573. Hybrid > BM25/TF-IDF significantly; hybrid ≈ semantic. Our BM25 is close to the published 0.665 (lower without stemming and with chunking).
+- Own set: 100% correct answers and 100% refusals for both qwen3.8-27b and gpt-oss-20b; 2 invalid citation numbers (Qwen), caught by the pipeline's citation check.
+- The retrieval filter alone rejected only 3/13 unanswerable questions; the grounding prompt handled the other 10. This confirms the Phase 4/5 design of two layers.

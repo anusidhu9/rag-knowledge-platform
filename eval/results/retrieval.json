@@ -1,0 +1,4540 @@
+{
+ "created": "2026-12-04T03:07:31+00:00",
+ "settings": {
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunk_size": 800,
+  "chunk_overlap": 120,
+  "min_relevance": 0.25,
+  "min_keyword_coverage": 0.6,
+  "max_context_chars": 6000,
+  "top_k": 5
+ },
+ "summary": {
+  "hybrid": {
+   "hit@1": 0.9047619047619048,
+   "hit@k": 1.0,
+   "mrr": 0.9523809523809523,
+   "recall@k": 1.0,
+   "precision@k": 0.2222222222222222,
+   "ndcg@k": 0.9632939166630308,
+   "hit@k_by_type": {
+    "distractor": 1.0,
+    "keyword": 1.0,
+    "multi_doc": 1.0,
+    "paraphrase": 1.0
+   },
+   "median_ms": 11.212600045837462,
+   "n": 63
+  },
+  "semantic": {
+   "hit@1": 0.9206349206349206,
+   "hit@k": 1.0,
+   "mrr": 0.9576719576719577,
+   "recall@k": 1.0,
+   "precision@k": 0.2222222222222222,
+   "ndcg@k": 0.9651249612375566,
+   "hit@k_by_type": {
+    "distractor": 1.0,
+    "keyword": 1.0,
+    "multi_doc": 1.0,
+    "paraphrase": 1.0
+   },
+   "median_ms": 8.122500032186508,
+   "n": 63
+  },
+  "bm25": {
+   "hit@1": 0.9206349206349206,
+   "hit@k": 0.9841269841269841,
+   "mrr": 0.9523809523809523,
+   "recall@k": 0.9841269841269841,
+   "precision@k": 0.21904761904761905,
+   "ndcg@k": 0.9587449893591092,
+   "hit@k_by_type": {
+    "distractor": 1.0,
+    "keyword": 1.0,
+    "multi_doc": 1.0,
+    "paraphrase": 0.967741935483871
+   },
+   "median_ms": 0.8572000078856945,
+   "n": 63
+  },
+  "tfidf": {
+   "hit@1": 0.9206349206349206,
+   "hit@k": 0.9841269841269841,
+   "mrr": 0.9523809523809523,
+   "recall@k": 0.9841269841269841,
+   "precision@k": 0.21904761904761905,
+   "ndcg@k": 0.9574707161709852,
+   "hit@k_by_type": {
+    "distractor": 1.0,
+    "keyword": 1.0,
+    "multi_doc": 1.0,
+    "paraphrase": 0.967741935483871
+   },
+   "median_ms": 1.1165000032633543,
+   "n": 63
+  }
+ },
+ "comparisons": {
+  "hybrid-semantic mrr": {
+   "mean": -0.005291005291005291,
+   "low": -0.023809523809523808,
+   "high": 0.007936507936507936
+  },
+  "hybrid-semantic recall@k": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "hybrid-bm25 mrr": {
+   "mean": 0.0,
+   "low": -0.047619047619047616,
+   "high": 0.047619047619047616
+  },
+  "hybrid-bm25 recall@k": {
+   "mean": 0.015873015873015872,
+   "low": 0.0,
+   "high": 0.047619047619047616
+  },
+  "hybrid-tfidf mrr": {
+   "mean": 0.0,
+   "low": -0.047619047619047616,
+   "high": 0.047619047619047616
+  },
+  "hybrid-tfidf recall@k": {
+   "mean": 0.015873015873015872,
+   "low": 0.0,
+   "high": 0.047619047619047616
+  }
+ },
+ "filtering": {
+  "hybrid": {
+   "answerable_kept": 63,
+   "answerable_total": 63,
+   "unanswerable_rejected": 3,
+   "unanswerable_total": 13,
+   "unanswerable_passed": [
+    {
+     "id": "u01",
+     "question": "What is the company's parental leave policy?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u02",
+     "question": "How do I make cold brew coffee?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u04",
+     "question": "How much do solar panels cost to install?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u07",
+     "question": "How much does a home battery cost?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u08",
+     "question": "How many days of paid vacation do employees get?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u09",
+     "question": "What grind size should I use for a French press?",
+     "top": "espresso_guide.txt"
+    },
+    {
+     "id": "u10",
+     "question": "Who invented the typewriter?",
+     "top": "history_of_paper.txt"
+    },
+    {
+     "id": "u11",
+     "question": "How do I publish my package to PyPI?",
+     "top": "python_packaging_basics.txt"
+    },
+    {
+     "id": "u12",
+     "question": "What is the fine for breaking the data protection rules?",
+     "top": "data_privacy_guidelines.pdf"
+    },
+    {
+     "id": "u13",
+     "question": "How often should I replace the water filter in my espresso machine?",
+     "top": "pour_over_guide.txt"
+    }
+   ]
+  },
+  "semantic": {
+   "answerable_kept": 59,
+   "answerable_total": 63,
+   "unanswerable_rejected": 3,
+   "unanswerable_total": 13,
+   "unanswerable_passed": [
+    {
+     "id": "u01",
+     "question": "What is the company's parental leave policy?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u02",
+     "question": "How do I make cold brew coffee?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u04",
+     "question": "How much do solar panels cost to install?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u07",
+     "question": "How much does a home battery cost?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u08",
+     "question": "How many days of paid vacation do employees get?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u09",
+     "question": "What grind size should I use for a French press?",
+     "top": "espresso_guide.txt"
+    },
+    {
+     "id": "u10",
+     "question": "Who invented the typewriter?",
+     "top": "printing_press_history.txt"
+    },
+    {
+     "id": "u11",
+     "question": "How do I publish my package to PyPI?",
+     "top": "python_packaging_basics.txt"
+    },
+    {
+     "id": "u12",
+     "question": "What is the fine for breaking the data protection rules?",
+     "top": "data_privacy_guidelines.pdf"
+    },
+    {
+     "id": "u13",
+     "question": "How often should I replace the water filter in my espresso machine?",
+     "top": "pour_over_guide.txt"
+    }
+   ]
+  },
+  "bm25": {
+   "answerable_kept": 62,
+   "answerable_total": 63,
+   "unanswerable_rejected": 2,
+   "unanswerable_total": 13,
+   "unanswerable_passed": [
+    {
+     "id": "u01",
+     "question": "What is the company's parental leave policy?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u02",
+     "question": "How do I make cold brew coffee?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u04",
+     "question": "How much do solar panels cost to install?",
+     "top": "solar_panel_maintenance.txt"
+    },
+    {
+     "id": "u06",
+     "question": "How do I train a neural network with gradient descent?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u07",
+     "question": "How much does a home battery cost?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u08",
+     "question": "How many days of paid vacation do employees get?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u09",
+     "question": "What grind size should I use for a French press?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u10",
+     "question": "Who invented the typewriter?",
+     "top": "history_of_paper.txt"
+    },
+    {
+     "id": "u11",
+     "question": "How do I publish my package to PyPI?",
+     "top": "python_packaging_basics.txt"
+    },
+    {
+     "id": "u12",
+     "question": "What is the fine for breaking the data protection rules?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u13",
+     "question": "How often should I replace the water filter in my espresso machine?",
+     "top": "pour_over_guide.txt"
+    }
+   ]
+  },
+  "tfidf": {
+   "answerable_kept": 62,
+   "answerable_total": 63,
+   "unanswerable_rejected": 2,
+   "unanswerable_total": 13,
+   "unanswerable_passed": [
+    {
+     "id": "u01",
+     "question": "What is the company's parental leave policy?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u02",
+     "question": "How do I make cold brew coffee?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u04",
+     "question": "How much do solar panels cost to install?",
+     "top": "solar_panel_maintenance.txt"
+    },
+    {
+     "id": "u06",
+     "question": "How do I train a neural network with gradient descent?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u07",
+     "question": "How much does a home battery cost?",
+     "top": "solar_installation_planning.txt"
+    },
+    {
+     "id": "u08",
+     "question": "How many days of paid vacation do employees get?",
+     "top": "remote_work_policy.txt"
+    },
+    {
+     "id": "u09",
+     "question": "What grind size should I use for a French press?",
+     "top": "pour_over_guide.txt"
+    },
+    {
+     "id": "u10",
+     "question": "Who invented the typewriter?",
+     "top": "history_of_paper.txt"
+    },
+    {
+     "id": "u11",
+     "question": "How do I publish my package to PyPI?",
+     "top": "python_packaging_basics.txt"
+    },
+    {
+     "id": "u12",
+     "question": "What is the fine for breaking the data protection rules?",
+     "top": "data_privacy_guidelines.pdf"
+    },
+    {
+     "id": "u13",
+     "question": "How often should I replace the water filter in my espresso machine?",
+     "top": "pour_over_guide.txt"
+    }
+   ]
+  }
+ },
+ "per_query": {
+  "hybrid": [
+   {
+    "id": "q01",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "espresso_guide.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q02",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q03",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "printing_press_history.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q04",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q05",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q06",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q07",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q08",
+    "type": "keyword",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q09",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q10",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q12",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_testing_basics.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q14",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q15",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q18",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q20",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q22",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q24",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "printing_press_history.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q28",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q30",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q32",
+    "type": "keyword",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q33",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q34",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q35",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q36",
+    "type": "distractor",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q37",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q38",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q39",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "remote_work_policy.txt p.1",
+     "espresso_guide.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q40",
+    "type": "keyword",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q41",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "it_security_handbook.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q42",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q43",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q44",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q45",
+    "type": "distractor",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q46",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q47",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q48",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q49",
+    "type": "distractor",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q50",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q51",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q52",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q53",
+    "type": "keyword",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q54",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q55",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q56",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q57",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m01",
+    "type": "multi_doc",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m02",
+    "type": "multi_doc",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m03",
+    "type": "multi_doc",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     false,
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m04",
+    "type": "multi_doc",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m05",
+    "type": "multi_doc",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m06",
+    "type": "multi_doc",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  ],
+  "semantic": [
+   {
+    "id": "q01",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q02",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q03",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q04",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q05",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q06",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     false,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q07",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q08",
+    "type": "keyword",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q09",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q10",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q12",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_testing_basics.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q14",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q15",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q18",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q20",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q22",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q24",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q28",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q30",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q32",
+    "type": "keyword",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q33",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q34",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q35",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q36",
+    "type": "distractor",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q37",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q38",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q39",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q40",
+    "type": "keyword",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q41",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "it_security_handbook.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q42",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q43",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q44",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q45",
+    "type": "distractor",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q46",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q47",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q48",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q49",
+    "type": "distractor",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q50",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "remote_work_policy.txt p.1",
+     "data_privacy_guidelines.pdf p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q51",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q52",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.3",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q53",
+    "type": "keyword",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q54",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q55",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "data_privacy_guidelines.pdf p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q56",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q57",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m01",
+    "type": "multi_doc",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m02",
+    "type": "multi_doc",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m03",
+    "type": "multi_doc",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "m04",
+    "type": "multi_doc",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m05",
+    "type": "multi_doc",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m06",
+    "type": "multi_doc",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   }
+  ],
+  "bm25": [
+   {
+    "id": "q01",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q02",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q03",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q04",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q05",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q06",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q07",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q08",
+    "type": "keyword",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q09",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q10",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q12",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q14",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q15",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q18",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true
+    ]
+   },
+   {
+    "id": "q20",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q22",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q24",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "python_testing_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q28",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q30",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q32",
+    "type": "keyword",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "remote_work_policy.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q33",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q34",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q35",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "python_testing_basics.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q36",
+    "type": "distractor",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q37",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q38",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q39",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q40",
+    "type": "keyword",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q41",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q42",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q43",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q44",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q45",
+    "type": "distractor",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q46",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q47",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q48",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q49",
+    "type": "distractor",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q50",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q51",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q52",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q53",
+    "type": "keyword",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q54",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q55",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q56",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q57",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m01",
+    "type": "multi_doc",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m02",
+    "type": "multi_doc",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "m03",
+    "type": "multi_doc",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m04",
+    "type": "multi_doc",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m05",
+    "type": "multi_doc",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m06",
+    "type": "multi_doc",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false
+    ]
+   }
+  ],
+  "tfidf": [
+   {
+    "id": "q01",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q02",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q03",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q04",
+    "type": "keyword",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q05",
+    "type": "paraphrase",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q06",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q07",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q08",
+    "type": "keyword",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q09",
+    "type": "paraphrase",
+    "retrieved": [
+     "espresso_guide.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q10",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "espresso_guide.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q11",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q12",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q13",
+    "type": "keyword",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q14",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q15",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q16",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q17",
+    "type": "keyword",
+    "retrieved": [
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q18",
+    "type": "paraphrase",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q19",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true
+    ]
+   },
+   {
+    "id": "q20",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q21",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q22",
+    "type": "keyword",
+    "retrieved": [
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q23",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q24",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q26",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q27",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "printing_press_history.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q28",
+    "type": "keyword",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q29",
+    "type": "paraphrase",
+    "retrieved": [
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.3"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q30",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q31",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q32",
+    "type": "keyword",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "remote_work_policy.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q33",
+    "type": "paraphrase",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q34",
+    "type": "distractor",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q35",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q36",
+    "type": "distractor",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q37",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q38",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q39",
+    "type": "paraphrase",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q40",
+    "type": "keyword",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1",
+     "solar_installation_planning.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q41",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q42",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q43",
+    "type": "paraphrase",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "printing_press_history.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q44",
+    "type": "keyword",
+    "retrieved": [
+     "history_of_paper.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q45",
+    "type": "distractor",
+    "retrieved": [
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "pour_over_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q46",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q47",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q48",
+    "type": "paraphrase",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q49",
+    "type": "distractor",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "printing_press_history.txt p.1",
+     "python_packaging_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q50",
+    "type": "keyword",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_testing_basics.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q51",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "q52",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q53",
+    "type": "keyword",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true
+    ]
+   },
+   {
+    "id": "q54",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q55",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q56",
+    "type": "distractor",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1",
+     "it_security_handbook.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "q57",
+    "type": "paraphrase",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.3",
+     "data_privacy_guidelines.pdf p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m01",
+    "type": "multi_doc",
+    "retrieved": [
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1",
+     "python_testing_basics.txt p.1",
+     "pour_over_guide.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m02",
+    "type": "multi_doc",
+    "retrieved": [
+     "solar_installation_planning.txt p.1",
+     "solar_panel_maintenance.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "m03",
+    "type": "multi_doc",
+    "retrieved": [
+     "data_privacy_guidelines.pdf p.1",
+     "data_privacy_guidelines.pdf p.3",
+     "it_security_handbook.txt p.1",
+     "data_privacy_guidelines.pdf p.2",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m04",
+    "type": "multi_doc",
+    "retrieved": [
+     "printing_press_history.txt p.1",
+     "history_of_paper.txt p.1",
+     "history_of_paper.txt p.1",
+     "printing_press_history.txt p.1",
+     "espresso_guide.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m05",
+    "type": "multi_doc",
+    "retrieved": [
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1",
+     "python_testing_basics.txt p.1",
+     "it_security_handbook.txt p.1",
+     "remote_work_policy.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "m06",
+    "type": "multi_doc",
+    "retrieved": [
+     "python_testing_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_packaging_basics.txt p.1",
+     "python_testing_basics.txt p.1"
+    ],
+    "relevance": [
+     true,
+     true,
+     false,
+     false
+    ]
+   }
+  ]
+ }
+}

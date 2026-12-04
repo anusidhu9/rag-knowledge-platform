@@ -100,3 +100,18 @@
 ### Follow-up: live LLM check (2026-12-04)
 - Groq key configured locally (`.env`, git-ignored). Three free-tier chat models answered sample questions correctly with citations and refused both near-topic unanswerable questions.
 - Fixed: citations in `【1】` style (gpt-oss-120b) were not recognized; `check_llm.py` gave reasoning models too few tokens.
+
+## Phase 7: Evaluation ✅
+
+**Completed:** 2026-12-04
+
+- `rag_platform/evaluation/`: metrics (Hit@k, MRR, Precision@k, Recall@k, nDCG@k, bootstrap CIs, fact matching), retrieval evaluation, answer evaluation with LLM-as-judge, BEIR loader, evaluation corpus builder (text → PDF).
+- `scripts/evaluate.py`: `beir`, `retrieval`, `answers` subcommands; resumable; results in `eval/results/`.
+- Dataset v2: 6 new documents incl. a 3-page PDF; 76 questions in 5 types with page-aware evidence and expected answer facts.
+- Results: SciFact nDCG@10 hybrid 0.705 vs. TF-IDF 0.573 (+23%); own set 100% correct, 100% faithful (judge), 100% refusals.
+- Report: `docs/evaluation.md`, README results section.
+
+**Issues found and fixed**
+- Own corpus too small to separate retrieval methods (25 chunks) → added BEIR SciFact.
+- Scorer false negatives on narrow no-break spaces and number ranges in gpt-oss output; over-correction caught by re-scoring.
+- Found: Qwen sometimes cites non-existent excerpt numbers when only one excerpt is given (2/63); already flagged by the app's citation check.
