@@ -72,12 +72,12 @@ Errors are raised as `DocumentValidationError` (rejected upload) or `DocumentPar
 ```python
 from rag_platform.indexing import build_indexer
 
-indexer = build_indexer()                       # real model + ChromaDB from settings
-result = indexer.index_file("report.pdf")       # or index_bytes(filename, data) for uploads
-print(result.status, result.num_chunks)         # "indexed" | "reindexed" | "skipped"
+indexer = build_indexer()  # real model + ChromaDB from settings
+result = indexer.index_file("report.pdf")  # or index_bytes(filename, data) for uploads
+print(result.status, result.num_chunks)  # "indexed" | "reindexed" | "skipped"
 
 store = indexer.store
-store.list_documents()                          # [IndexedDocument(...), ...]
+store.list_documents()  # [IndexedDocument(...), ...]
 hits = store.query(indexer.embedder.embed_query("question"), top_k=5)
 store.delete_document(result.doc_id)
 ```
