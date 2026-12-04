@@ -63,10 +63,16 @@ class Settings(BaseSettings):
     semantic_weight: float = Field(default=1.0, ge=0.0)
     keyword_weight: float = Field(default=1.0, ge=0.0)
 
-    # --- LLM generation (provider chosen in Phase 5) ---
-    llm_provider: str = "none"
+    # --- LLM generation ---
+    # "none" = retrieval-only mode (no LLM, no API key needed).
+    llm_provider: Literal["none", "groq", "gemini", "openrouter", "ollama", "custom"] = "none"
     llm_model: str = ""
     llm_api_key: SecretStr | None = None
+    llm_base_url: str | None = None  # required for "custom"; overrides the preset otherwise
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+    llm_max_tokens: int = Field(default=600, gt=0)
+    llm_timeout: float = Field(default=60.0, gt=0)
+    max_context_chars: int = Field(default=6000, gt=0, description="Excerpt budget per prompt")
 
     @model_validator(mode="after")
     def _check_chunking(self) -> "Settings":
